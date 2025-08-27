@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Định nghĩa các font-face đã có trong dự án
+@font-face {
+  font-family: "UTMBase";
+  src: url("/assets/fonts/UTM Helve.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UTMBaseBold";
+  src: url("/assets/fonts/UTM HelveBold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UTMBaseItalic";
+  src: url("/assets/fonts/UTM Helve_Italic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "UTMCooper";
+  src: url("/assets/fonts/UTM Cooper Black.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UTMCooperItalic";
+  src: url("/assets/fonts/UTM Cooper BlackItalic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "UTMCookies";
+  src: url("/assets/fonts/UTM Cookies.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "UTMBase", sans-serif;
+  @apply bg-gray-50 text-gray-800;
+}
+
+// Custom scrollbar for a better look
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00afef;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #008fbf;
+}

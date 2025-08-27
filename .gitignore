@@ -26,4 +26,5 @@ logs
 
 # Added by CodebaseTracker
 .codebase/
-.vscode/ 
+.vscode/
+.idea/

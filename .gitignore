@@ -4,6 +4,7 @@
 .nuxt
 .nitro
 .cache
+.vscode
 dist
 
 # Node dependencies
@@ -25,3 +26,4 @@ logs
 
 # Added by CodebaseTracker
 .codebase/
+.vscode/ 

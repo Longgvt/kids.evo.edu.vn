@@ -781,7 +781,11 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
 var CONFIG = {
   hotline: '0847432432',
   zalo: '0847432432',          // số Zalo của trung tâm
-  endpoint: '',                // link nhận form (Google Apps Script). Để trống: phụ huynh gửi thông tin qua Zalo
+  // Đăng ký gửi về email qua FormSubmit (giống web evo.edu.vn). Lần đầu FormSubmit gửi email xác nhận, bấm "Activate Form" một lần.
+  endpoint: 'https://formsubmit.co/ajax/longgiang382@gmail.com',
+  // Ghi vào Google Sheet "[EVO EDU | SALE] SITE SUBMITED" (cùng sheet với web evo.edu.vn)
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbydywmeMsSh1EIPb7UlYid8g5z0Hh2qa-rE2NPVxIblqpyJiyJ-JRFsuByf0v6IeGXz/exec',
+  area: 'Ecopark',
   ga4: '',                     // mã Google Analytics, ví dụ 'G-XXXXXXX'
   metaPixel: '',               // mã Facebook Pixel, ví dụ '123456789012345'
   // Chữ chạy ở tiêu đề đầu trang
@@ -1004,11 +1008,27 @@ var CONFIG = {
       lich: $$('input[name=lich]:checked').map(function (x) { return x.value; }).join(', '),
       ghiChu: $('#gc').value.trim(), nguon: 'kids.evo.edu.vn – ' + nguon };
     track('generate_lead');
+    var tuoi = new Date().getFullYear() - Number(ns);
+    var jobs = [];
+    if (CONFIG.sheetUrl) { // cột trong sheet: fullname, phone_number, address, subject, age, email, note
+      var row = { fullname: ph + (data.tenCon ? ' - PH Học viên: ' + data.tenCon : ''), phone_number: sdt, address: CONFIG.area,
+        subject: data.mon || 'Chưa chọn môn', age: tuoi, email: '',
+        note: [data.lich ? 'Lịch rảnh: ' + data.lich : '', data.ghiChu, 'Nguồn: ' + data.nguon].filter(Boolean).join(' | ') };
+      jobs.push(fetch(CONFIG.sheetUrl + '?' + new URLSearchParams(row), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }));
+    }
     if (CONFIG.endpoint) {
-      btn.disabled = true; btn.textContent = 'Đang gửi…';
-      fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
-        .then(function () { show('doneOk'); }).catch(function () { viaZalo(data); });
-    } else viaZalo(data);
+      jobs.push(fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: '🔔 Đăng ký học thử mới (kids.evo.edu.vn) – ' + (data.tenCon ? 'bé ' + data.tenCon : ph), _template: 'table', _captcha: 'false',
+          phu_huynh: ph, dien_thoai: sdt, ten_be: data.tenCon || '(chưa ghi)', nam_sinh: ns + ' (' + tuoi + ' tuổi)', mon_quan_tam: data.mon || 'Chưa chọn',
+          lich_ranh: data.lich || '-', ghi_chu: data.ghiChu || '-', nguon: data.nguon, thoi_gian: new Date().toLocaleString('vi-VN') }) })
+        .then(function (r) { if (!r.ok) throw 0; }));
+    }
+    if (!jobs.length) return viaZalo(data);
+    btn.disabled = true; btn.textContent = 'Đang gửi…';
+    Promise.allSettled(jobs).then(function (rs) {
+      if (rs.every(function (r) { return r.status === 'rejected'; })) { btn.disabled = false; btn.textContent = 'Đăng ký học thử miễn phí'; viaZalo(data); }
+      else show('doneOk');
+    });
   });
   function viaZalo(d) {
     var msg = 'Đăng ký học thử EVO\nPhụ huynh: ' + d.phuHuynh + '\nSĐT: ' + d.sdt + (d.tenCon ? '\nTên con: ' + d.tenCon : '') + '\nNăm sinh của con: ' + d.namSinh +

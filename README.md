@@ -13,7 +13,9 @@ Trang một file `index.html` kèm thư mục ảnh `anh/`, không cần cài đ
 Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 
 - `hotline`, `zalo`: số điện thoại và Zalo của trung tâm
-- `endpoint`: link nhận form (Google Apps Script). Để trống thì phụ huynh gửi thông tin qua Zalo
+- `endpoint`: email nhận đăng ký qua FormSubmit (đang là longgiang382@gmail.com). Lần đầu có đăng ký, FormSubmit gửi email xác nhận, bấm *Activate Form* một lần
+- `sheetUrl`: Google Apps Script ghi đăng ký vào sheet "[EVO EDU | SALE] SITE SUBMITED" (cùng sheet với web evo.edu.vn)
+- Nếu cả hai cách đều lỗi, trang chuyển sang cho phụ huynh gửi thông tin qua Zalo
 - `ga4`, `metaPixel`: mã Google Analytics và Facebook Pixel
 - `heroWords`: các câu chạy ở tiêu đề đầu trang
 - `routes`: tên từng năm học của Coding, Robotics, Art

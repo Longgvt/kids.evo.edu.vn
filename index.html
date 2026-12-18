@@ -151,8 +151,9 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .progs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .prog{display:flex;flex-direction:column;overflow:hidden}
 .prog .art{height:200px;border-bottom:var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
-.prog .art svg{height:150px;width:auto;transition:transform .4s var(--ease)}
-.prog:hover .art svg{transform:scale(1.08) rotate(-3deg)}
+.prog .art{height:230px}
+.prog .art img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.prog:hover .art img{transform:scale(1.06)}
 .prog .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
 .prog .tag{align-self:flex-start;font:700 14px var(--f-h);border:2px solid var(--ink);border-radius:999px;padding:2px 12px;margin-bottom:12px;color:#fff}
 .prog h3{margin-bottom:10px}
@@ -196,6 +197,51 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .vs td.yes{background:#FFFBEA;font-weight:600}
 .vs td.yes::before{content:"";display:inline-block;width:18px;height:18px;margin:0 8px -3px 0;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;border:2px solid var(--ink)}
 @media (max-width: 700px){ .vs thead{display:none} .vs tr{display:block;border-bottom:var(--line)} .vs tr:last-child{border-bottom:0} .vs td{display:block;border:0;padding:6px 20px} .vs td:first-child{padding-top:16px;width:auto;font-family:var(--f-h);font-size:19px} .vs td.no::before{content:"Tự học ở nhà: ";font-weight:700;color:var(--ink)} .vs td.yes{margin:4px 12px 16px;border:2px solid var(--ink);border-radius:14px;padding:10px 12px} }
+
+
+/* THI ĐẤU */
+.arena{background:var(--ink);color:#fff;border-bottom:var(--line)}
+.arena-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,56px);align-items:center}
+.arena h2{color:#fff;font-size:clamp(34px,4.2vw,54px);margin-bottom:16px}
+.arena p{color:#C9D3EA;font-size:clamp(17px,1.5vw,19px)}
+.arena b{color:#fff}
+.arena ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:12px;color:#C9D3EA}
+.arena li{padding-left:30px;position:relative}
+.arena li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:5px;background:var(--sun);border:2px solid #fff;rotate:12deg}
+.arena-ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.arena-ph figure{margin:0;position:relative;border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--sun);background:#22406e}
+.arena-ph .a1{grid-column:span 2;aspect-ratio:3/2}
+.arena-ph .a2,.arena-ph .a3{aspect-ratio:4/3}
+.arena-ph img{width:100%;height:100%;object-fit:cover}
+.arena-ph figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:1px 12px;font:700 14px var(--f-h)}
+@media (max-width: 900px){ .arena-grid{grid-template-columns:1fr} }
+
+/* THƯ VIỆN ẢNH */
+.gal{background:var(--blue-t);border-bottom:var(--line)}
+.gtabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.gtabs button{font:700 16px var(--f-h);color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.gtabs button:hover{transform:translateY(-2px)}
+.gtabs button.on{background:var(--sun)}
+.ggrid{columns:4 240px;column-gap:18px}
+.ggrid figure{break-inside:avoid;margin:0 0 18px;background:#fff;border:var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-s);animation:gIn .45s var(--ease) both}
+.ggrid figure[hidden]{display:none}
+.ggrid button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
+.ggrid img{display:block;width:100%;height:auto;transition:transform .5s var(--ease)}
+.ggrid figure:hover img{transform:scale(1.05)}
+.ggrid figcaption{padding:9px 14px 11px;font:700 15px/1.3 var(--f-h);border-top:var(--line)}
+.ggrid figure:nth-child(3n+1){rotate:-.6deg}.ggrid figure:nth-child(3n+2){rotate:.5deg}
+@keyframes gIn{from{opacity:0;transform:translateY(14px)}}
+.gmore{text-align:center;margin-top:10px}
+.gmore[hidden]{display:none}
+.lbx{position:fixed;inset:0;z-index:90;background:rgba(10,22,44,.92);display:grid;place-items:center;padding:56px 64px}
+.lbx[hidden]{display:none}
+.lbx figure{margin:0;max-width:min(1100px,100%);text-align:center}
+.lbx img{max-width:100%;max-height:calc(100vh - 150px);border:3px solid #fff;border-radius:18px;background:#22406e}
+.lbx figcaption{color:#fff;font:700 18px var(--f-h);margin-top:12px}
+.lbx-x{position:absolute;top:14px;right:16px;width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;background:none;color:#fff;font:800 28px/1 var(--f-h);cursor:pointer}
+.lbx-n{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:2.5px solid var(--ink);background:var(--sun);color:var(--ink);font:800 32px/1 var(--f-h);cursor:pointer;box-shadow:3px 3px 0 #000}
+.lbx-p{left:14px}.lbx-nx{right:14px}
+@media (max-width: 600px){ .ggrid{columns:2 150px;column-gap:12px} .ggrid figure{margin-bottom:12px;border-radius:16px} .ggrid figcaption{font-size:13.5px;padding:7px 10px 9px} .lbx{padding:56px 8px 90px} .lbx-n{top:auto;bottom:18px;translate:none} .lbx-p{left:calc(50% - 64px)}.lbx-nx{right:calc(50% - 64px)} }
 
 /* ROADMAP */
 .road{background:var(--blue-t);border-bottom:var(--line)}
@@ -452,6 +498,7 @@ body.lock{overflow:hidden}
       <a href="#mon-hoc">Môn học</a>
       <a href="#vi-sao">Vì sao chọn EVO</a>
       <a href="#lo-trinh">Lộ trình</a>
+      <a href="#anh-lop">Ảnh lớp học</a>
       <a href="#thu-lap-trinh">Thử lập trình</a>
       <a href="#hoi-dap">Hỏi đáp</a>
     </nav>
@@ -500,17 +547,23 @@ body.lock{overflow:hidden}
 <section class="reel" aria-label="Hình ảnh lớp học tại EVO">
   <div class="wrap cap rv">
     <h2>Một buổi học ở EVO trông thế này</h2>
-    <p>Ảnh thật từ các lớp Coding, Robotics và buổi thi đấu robot của học viên EVO.</p>
+    <p>Ảnh thật từ các lớp Coding, Robotics, Art và những giải robot học viên EVO tham gia.</p>
   </div>
   <div class="track-x" id="reel">
-    <figure><img src="anh/lap-rap-robot.jpg" alt="Các con lắp ráp robot cùng giáo viên EVO" loading="lazy"><figcaption>Lắp robot</figcaption></figure>
-    <figure><img src="anh/lop-coding.jpg" alt="Giáo viên hướng dẫn các con lập trình trên máy tính" loading="lazy"><figcaption>Lớp Coding</figcaption></figure>
-    <figure><img src="anh/thi-dau-2.jpg" alt="Hai bạn nhỏ điều khiển robot trong buổi thi đấu" loading="lazy"><figcaption>Thi đấu robot</figcaption></figure>
-    <figure><img src="anh/robot-1-1.jpg" alt="Giáo viên kèm một bạn nhỏ học robotics" loading="lazy"><figcaption>Kèm sát từng con</figcaption></figure>
-    <figure><img src="anh/lop-robotics.jpg" alt="Lớp Robotics tại EVO Ecopark" loading="lazy"><figcaption>Lớp Robotics</figcaption></figure>
-    <figure><img src="anh/lop-coding-3.jpg" alt="Các bạn lớn học lập trình" loading="lazy"><figcaption>Làm dự án</figcaption></figure>
-    <figure><img src="anh/thuyet-trinh.jpg" alt="Học viên thuyết trình sản phẩm" loading="lazy"><figcaption>Thuyết trình sản phẩm</figcaption></figure>
-    <figure><img src="anh/lop-coding-2.jpg" alt="Lớp học lập trình tại EVO" loading="lazy"><figcaption>Lớp nhỏ</figcaption></figure>
+    <figure><img src="anh/lop/robo-robot-dau-tien-s.jpg" alt="Bé cười tươi bên robot LEGO vừa lắp xong" loading="lazy" width="560" height="459"><figcaption>Robot đầu tiên, nụ cười đầu tiên</figcaption></figure>
+    <figure><img src="anh/lop/coding-game-phi-thuyen-s.jpg" alt="Học viên chạy thử trò chơi bắn phi thuyền tự làm bằng GameMaker" loading="lazy" width="560" height="523"><figcaption>Tự làm game bắn phi thuyền</figcaption></figure>
+    <figure><img src="anh/lop/art-nhan-vat-s.jpg" alt="Bé gái khoe nhân vật tự vẽ trên iPad" loading="lazy" width="560" height="431"><figcaption>Nhân vật đầu tiên con tự vẽ</figcaption></figure>
+    <figure><img src="anh/lop/robo-canh-tay-s.jpg" alt="Hai bạn nhỏ cười thích thú khi thử cánh tay robot tự lắp" loading="lazy" width="560" height="431"><figcaption>Thử cánh tay robot tự lắp</figcaption></figure>
+    <figure><img src="anh/lop/thi-san-tap-s.jpg" alt="Các bạn hò reo khi robot VEX IQ ghi điểm trên sân tập" loading="lazy" width="560" height="507"><figcaption>Cả lớp hò reo khi robot ghi điểm</figcaption></figure>
+    <figure><img src="anh/lop/robo-xe-lego-s.jpg" alt="Bé tạo dáng bên chiếc xe LEGO tự lắp" loading="lazy" width="560" height="476"><figcaption>Chiếc xe con tự thiết kế</figcaption></figure>
+    <figure><img src="anh/lop/coding-scratch-do-vui-s.jpg" alt="Bé lập trình trò chơi đố vui bằng Scratch" loading="lazy" width="560" height="560"><figcaption>Làm trò chơi đố vui bằng Scratch</figcaption></figure>
+    <figure><img src="anh/lop/art-chibi-s.jpg" alt="Bé gái khoe bức tranh chibi tự vẽ" loading="lazy" width="560" height="431"><figcaption>Bức chibi khoe cả lớp</figcaption></figure>
+    <figure><img src="anh/lop/robo-mat-to-s.jpg" alt="Bé giơ con robot LEGO có đôi mắt to" loading="lazy" width="560" height="521"><figcaption>Con robot mắt to</figcaption></figure>
+    <figure><img src="anh/lop/coding-thay-kem-s.jpg" alt="Giáo viên EVO hướng dẫn một bạn nhỏ làm game trên máy tính" loading="lazy" width="560" height="500"><figcaption>Thầy ngồi cạnh gỡ rối</figcaption></figure>
+    <figure><img src="anh/lop/robo-cong-trinh-s.jpg" alt="Bé hào hứng giới thiệu công trình LEGO tự lắp" loading="lazy" width="560" height="431"><figcaption>Giới thiệu công trình của mình</figcaption></figure>
+    <figure><img src="anh/lop/art-ve-ipad-s.jpg" alt="Bé gái vẽ tranh trên iPad bằng bút cảm ứng" loading="lazy" width="560" height="431"><figcaption>Vẽ tranh số trên iPad</figcaption></figure>
+    <figure><img src="anh/lop/thi-vex-quoc-gia-s.jpg" alt="Học viên EVO thi đấu robot VEX IQ tại giải quốc gia" loading="lazy" width="560" height="373"><figcaption>Trận đấu VEX IQ cấp quốc gia</figcaption></figure>
+    <figure><img src="anh/lop/robo-mo-hinh-lon-s.jpg" alt="Bé cười bên mô hình LEGO lớn tự lắp" loading="lazy" width="560" height="459"><figcaption>Mô hình to nhất lớp</figcaption></figure>
   </div>
 </section>
 
@@ -524,7 +577,7 @@ body.lock{overflow:hidden}
     </div>
     <div class="progs">
       <article class="stk prog code tilt rv">
-        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#15305A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="30" y="10" width="160" height="104" rx="14" fill="#fff"/><rect x="44" y="24" width="132" height="76" rx="8" fill="#15305A"/><rect x="56" y="36" width="60" height="14" rx="5" fill="#FFAB19" stroke="none"/><rect x="70" y="56" width="70" height="14" rx="5" fill="#4C97FF" stroke="none"/><rect x="70" y="76" width="50" height="14" rx="5" fill="#9966FF" stroke="none"/><path d="M14 130 h192 l-14 -16 h-164 z" fill="#337BBE"/></svg></div>
+        <div class="art"><img src="anh/lop/coding-game-phi-thuyen-s.jpg" alt="Học viên chạy thử trò chơi bắn phi thuyền tự làm bằng GameMaker" loading="lazy" style="object-position:center 40%"></div>
         <div class="bd">
           <span class="tag" style="background:var(--blue)">Coding</span>
           <h3>Từ gõ phím đến tự viết phần mềm</h3>
@@ -538,7 +591,7 @@ body.lock{overflow:hidden}
         </div>
       </article>
       <article class="stk prog robo tilt rv d1">
-        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#15305A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="50" y="40" width="120" height="62" rx="12" fill="#EE7F1E"/><rect x="72" y="16" width="76" height="34" rx="10" fill="#fff"/><circle cx="96" cy="33" r="6" fill="#15305A"/><circle cx="124" cy="33" r="6" fill="#15305A"/><circle cx="70" cy="112" r="20" fill="#15305A"/><circle cx="70" cy="112" r="7" fill="#FBB12F" stroke="none"/><circle cx="150" cy="112" r="20" fill="#15305A"/><circle cx="150" cy="112" r="7" fill="#FBB12F" stroke="none"/><path d="M170 62 h24 v-26"/><circle cx="194" cy="30" r="8" fill="#20A99A"/><rect x="84" y="58" width="52" height="24" rx="6" fill="#fff"/></svg></div>
+        <div class="art"><img src="anh/lop/robo-canh-tay-s.jpg" alt="Hai bạn nhỏ cười thích thú khi thử cánh tay robot tự lắp" loading="lazy" style="object-position:center 35%"></div>
         <div class="bd">
           <span class="tag" style="background:var(--orange)">Robotics</span>
           <h3>Lắp, lập trình và cho robot chạy thật</h3>
@@ -552,7 +605,7 @@ body.lock{overflow:hidden}
         </div>
       </article>
       <article class="stk prog art tilt rv d2">
-        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#15305A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="40" y="12" width="120" height="126" rx="16" fill="#fff"/><path d="M58 104 C 70 70, 92 60, 104 82 S 136 96, 142 54" stroke="#E8568C" stroke-width="9"/><circle cx="72" cy="44" r="14" fill="#FBB12F"/><path d="M150 128 L198 40" stroke-width="12"/><path d="M150 128 L198 40" stroke="#20A99A" stroke-width="5"/><path d="M144 140 l4 -16 10 6 z" fill="#15305A"/></svg></div>
+        <div class="art"><img src="anh/lop/art-chibi-s.jpg" alt="Bé gái khoe bức tranh chibi tự vẽ" loading="lazy" style="object-position:center 30%"></div>
         <div class="bd">
           <span class="tag" style="background:var(--pink)">Art</span>
           <h3>Vẽ, thiết kế và sáng tạo trên máy</h3>
@@ -580,13 +633,13 @@ body.lock{overflow:hidden}
 
     <div class="bento">
       <div class="txt b1 blue rv" data-n="1"><div class="num" style="background:var(--sun);color:var(--ink)">1</div><h3>Lộ trình dài hơi, không học rời rạc</h3><p>Mỗi môn 6 năm, mỗi năm 3 học phần từ cơ bản đến chuyên sâu. Con lên bậc khi đã vững bậc trước, kiến thức nối tiếp nhau chứ không đứt đoạn sau mỗi khóa.</p></div>
-      <figure class="ph b2 rv d1"><img src="anh/lap-rap-robot.jpg" alt="Các con lắp ráp robot cùng giáo viên" loading="lazy"><span class="lbl">Học bằng tay, bằng đầu</span></figure>
+      <figure class="ph b2 rv d1"><img src="anh/lop/robo-spike.jpg" alt="Bé lắp robot LEGO SPIKE, bên cạnh là iPad để lập trình" loading="lazy" style="object-position:center 40%"><span class="lbl">Học bằng tay, bằng đầu</span></figure>
 
       <div class="txt b3 rv" data-n="2"><div class="num" style="background:var(--pink);color:#fff">2</div><h3>Con làm ra sản phẩm thật</h3><p>Mỗi học phần kết thúc bằng một sản phẩm con tự làm: một trò chơi, một robot biết làm nhiệm vụ, một bộ tác phẩm. Con mang về khoe, bố mẹ thấy rõ con học được gì.</p></div>
       <div class="txt b4 mint rv d1" data-n="3"><div class="num" style="background:var(--mint);color:#fff">3</div><h3>Lớp nhỏ, giáo viên kèm sát</h3><p>Lớp Robotics chỉ 4 đến 5 bạn. Giáo viên biết từng con mạnh ở đâu, cần kèm gì, và ghi lại nhận xét sau mỗi buổi.</p></div>
-      <figure class="ph b5 rv d2"><img src="anh/robot-1-1.jpg" alt="Giáo viên kèm một bạn nhỏ" loading="lazy" style="object-position:center 30%"><span class="lbl">Kèm từng con</span></figure>
+      <figure class="ph b5 rv d2"><img src="anh/lop/coding-thay-kem-s.jpg" alt="Giáo viên EVO hướng dẫn một bạn nhỏ làm game" loading="lazy" style="object-position:center 30%"><span class="lbl">Kèm từng con</span></figure>
 
-      <figure class="ph b6 rv"><img src="anh/thi-dau.jpg" alt="Buổi thi đấu robot của học viên EVO, có bố mẹ đến xem" loading="lazy"><span class="lbl">Ngày thi đấu robot của EVO</span></figure>
+      <figure class="ph b6 rv"><img src="anh/lop/thi-san-tap.jpg" alt="Các bạn hò reo khi robot VEX IQ ghi điểm trên sân tập" loading="lazy" style="object-position:center 30%"><span class="lbl">Robot ghi điểm, cả lớp hò reo</span></figure>
       <div class="txt b7 pink rv d1" data-n="4"><div class="num" style="background:var(--sun);color:var(--ink)">4</div><h3>Có sân chơi để con tỏa sáng</h3><p>Cuối khóa Robotics các con thi đấu theo đội, bố mẹ đến xem và cổ vũ. Bạn nào thích thử sức xa hơn có lớp luyện thi riêng.</p></div>
 
       <div class="txt b8 dark rv" data-n="5"><div class="num" style="background:var(--blue);color:#fff">5</div><h3>Bố mẹ không bao giờ phải đoán</h3><p>Đánh giá checkpoint sau buổi 5 và 10, nhận xét cuối khóa ở buổi 15, lễ tân gọi trao đổi sau mỗi mốc. Thêm sổ liên lạc điện tử và ảnh, video gửi qua Zalo.</p></div>
@@ -605,6 +658,29 @@ body.lock{overflow:hidden}
           <tr><td>Thời gian màn hình</td><td class="no">Dễ trượt sang xem video, chơi game</td><td class="yes">Thời gian dùng máy có mục tiêu, có sản phẩm cuối khóa</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ THI ĐẤU ============ -->
+<section class="arena" id="thi-dau">
+  <div class="wrap arena-grid">
+    <div class="arena-txt rv">
+      <span class="kick">Thi đấu robot</span>
+      <h2>Robot của con ra sân đấu thật</h2>
+      <p>Đội <b>EVO STAR</b> mang robot VEX IQ do các con tự lắp, tự lập trình đến giải <b>VEX Robotics Vietnam National Championship</b>, thi cùng các đội từ nhiều trường trên cả nước.</p>
+      <ul>
+        <li><b>Tự tay làm robot:</b> từ thiết kế, lắp ráp đến viết chương trình, thầy cô chỉ gợi ý.</li>
+        <li><b>Tự trình bày với giám khảo:</b> con giải thích robot hoạt động thế nào và vì sao đội chọn cách đó.</li>
+        <li><b>Học thắng, học thua:</b> phối hợp cùng đồng đội trong từng trận đấu tính bằng giây.</li>
+      </ul>
+      <a class="btn btn-sun" href="#lo-trinh" data-go="robo">Xem lộ trình Robotics</a>
+    </div>
+    <div class="arena-ph rv d1">
+      <figure class="a1"><img src="anh/lop/thi-vex-quoc-gia.jpg" alt="Học viên EVO thi đấu robot VEX IQ tại giải quốc gia" loading="lazy"><figcaption>Trận đấu VEX IQ cấp quốc gia</figcaption></figure>
+      <figure class="a2"><img src="anh/lop/thi-giam-khao-s.jpg" alt="Đội EVO STAR trình bày robot với ban giám khảo" loading="lazy"><figcaption>Trình bày với giám khảo</figcaption></figure>
+      <figure class="a3"><img src="anh/lop/robo-vex-iq-s.jpg" alt="Học viên điều khiển robot VEX IQ trên sân tập" loading="lazy" style="object-position:center 30%"><figcaption>Luyện tập trên sân</figcaption></figure>
     </div>
   </div>
 </section>
@@ -713,6 +789,65 @@ body.lock{overflow:hidden}
 </section>
 
 <!-- ============ TRIAL ============ -->
+
+<!-- ============ THƯ VIỆN ẢNH ============ -->
+<section class="gal" id="anh-lop">
+  <div class="wrap">
+    <div class="sec-head c rv">
+      <span class="kick">Ảnh thật tại EVO</span>
+      <h2>Những nụ cười sau mỗi sản phẩm</h2>
+      <p>Mỗi bức ảnh là một buổi học thật: con vừa chạy được game, robot vừa nhúc nhích, bức tranh vừa vẽ xong. Bấm vào ảnh để xem lớn.</p>
+    </div>
+    <div class="gtabs rv" role="group" aria-label="Lọc ảnh theo môn">
+      <button type="button" class="on" data-f="all" aria-pressed="true">Tất cả</button>
+      <button type="button" data-f="code" aria-pressed="false">Coding</button>
+      <button type="button" data-f="robo" aria-pressed="false">Robotics</button>
+      <button type="button" data-f="art" aria-pressed="false">Art</button>
+      <button type="button" data-f="thi" aria-pressed="false">Thi đấu</button>
+    </div>
+    <div class="ggrid" id="ggrid">
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-robot-dau-tien.jpg" aria-label="Phóng to ảnh: Robot đầu tiên, nụ cười đầu tiên"><img src="anh/lop/robo-robot-dau-tien-s.jpg" alt="Bé cười tươi bên robot LEGO vừa lắp xong" loading="lazy" width="560" height="459"></button><figcaption>Robot đầu tiên, nụ cười đầu tiên</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-game-phi-thuyen.jpg" aria-label="Phóng to ảnh: Tự làm game bắn phi thuyền"><img src="anh/lop/coding-game-phi-thuyen-s.jpg" alt="Học viên chạy thử trò chơi bắn phi thuyền tự làm bằng GameMaker" loading="lazy" width="560" height="523"></button><figcaption>Tự làm game bắn phi thuyền</figcaption></figure>
+      <figure data-nhom="art"><button type="button" data-full="anh/lop/art-chibi.jpg" aria-label="Phóng to ảnh: Bức chibi khoe cả lớp"><img src="anh/lop/art-chibi-s.jpg" alt="Bé gái khoe bức tranh chibi tự vẽ" loading="lazy" width="560" height="431"></button><figcaption>Bức chibi khoe cả lớp</figcaption></figure>
+      <figure data-nhom="thi"><button type="button" data-full="anh/lop/thi-san-tap.jpg" aria-label="Phóng to ảnh: Cả lớp hò reo khi robot ghi điểm"><img src="anh/lop/thi-san-tap-s.jpg" alt="Các bạn hò reo khi robot VEX IQ ghi điểm trên sân tập" loading="lazy" width="560" height="507"></button><figcaption>Cả lớp hò reo khi robot ghi điểm</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-canh-tay.jpg" aria-label="Phóng to ảnh: Thử cánh tay robot tự lắp"><img src="anh/lop/robo-canh-tay-s.jpg" alt="Hai bạn nhỏ cười thích thú khi thử cánh tay robot tự lắp" loading="lazy" width="560" height="431"></button><figcaption>Thử cánh tay robot tự lắp</figcaption></figure>
+      <figure data-nhom="art"><button type="button" data-full="anh/lop/art-nhan-vat.jpg" aria-label="Phóng to ảnh: Nhân vật đầu tiên con tự vẽ"><img src="anh/lop/art-nhan-vat-s.jpg" alt="Bé gái khoe nhân vật tự vẽ trên iPad" loading="lazy" width="560" height="431"></button><figcaption>Nhân vật đầu tiên con tự vẽ</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-scratch-do-vui.jpg" aria-label="Phóng to ảnh: Làm trò chơi đố vui bằng Scratch"><img src="anh/lop/coding-scratch-do-vui-s.jpg" alt="Bé lập trình trò chơi đố vui bằng Scratch" loading="lazy" width="560" height="560"></button><figcaption>Làm trò chơi đố vui bằng Scratch</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-cong-trinh.jpg" aria-label="Phóng to ảnh: Giới thiệu công trình của mình"><img src="anh/lop/robo-cong-trinh-s.jpg" alt="Bé hào hứng giới thiệu công trình LEGO tự lắp" loading="lazy" width="560" height="431"></button><figcaption>Giới thiệu công trình của mình</figcaption></figure>
+      <figure data-nhom="thi"><button type="button" data-full="anh/lop/thi-giam-khao.jpg" aria-label="Phóng to ảnh: Đội EVO STAR trình bày với giám khảo"><img src="anh/lop/thi-giam-khao-s.jpg" alt="Đội EVO STAR trình bày robot với ban giám khảo giải VEX Robotics" loading="lazy" width="560" height="373"></button><figcaption>Đội EVO STAR trình bày với giám khảo</figcaption></figure>
+      <figure data-nhom="art"><button type="button" data-full="anh/lop/art-ve-ipad.jpg" aria-label="Phóng to ảnh: Vẽ tranh số trên iPad"><img src="anh/lop/art-ve-ipad-s.jpg" alt="Bé gái vẽ tranh trên iPad bằng bút cảm ứng" loading="lazy" width="560" height="431"></button><figcaption>Vẽ tranh số trên iPad</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-xe-lego.jpg" aria-label="Phóng to ảnh: Chiếc xe con tự thiết kế"><img src="anh/lop/robo-xe-lego-s.jpg" alt="Bé tạo dáng bên chiếc xe LEGO tự lắp" loading="lazy" width="560" height="476"></button><figcaption>Chiếc xe con tự thiết kế</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-thay-kem.jpg" aria-label="Phóng to ảnh: Thầy ngồi cạnh gỡ rối"><img src="anh/lop/coding-thay-kem-s.jpg" alt="Giáo viên EVO hướng dẫn một bạn nhỏ làm game trên máy tính" loading="lazy" width="560" height="500"></button><figcaption>Thầy ngồi cạnh gỡ rối</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-mat-to.jpg" aria-label="Phóng to ảnh: Con robot mắt to"><img src="anh/lop/robo-mat-to-s.jpg" alt="Bé giơ con robot LEGO có đôi mắt to" loading="lazy" width="560" height="521"></button><figcaption>Con robot mắt to</figcaption></figure>
+      <figure data-nhom="art"><button type="button" data-full="anh/lop/art-dua-hau.jpg" aria-label="Phóng to ảnh: Miếng dưa hấu đầu tiên"><img src="anh/lop/art-dua-hau-s.jpg" alt="Bé vẽ miếng dưa hấu trên iPad" loading="lazy" width="560" height="463"></button><figcaption>Miếng dưa hấu đầu tiên</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-kahoot.jpg" aria-label="Phóng to ảnh: Ôn bài bằng Kahoot cuối buổi"><img src="anh/lop/coding-kahoot-s.jpg" alt="Học viên trả lời câu hỏi Kahoot ôn tập cuối buổi" loading="lazy" width="560" height="538"></button><figcaption>Ôn bài bằng Kahoot cuối buổi</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-mo-hinh-lon.jpg" aria-label="Phóng to ảnh: Mô hình to nhất lớp"><img src="anh/lop/robo-mo-hinh-lon-s.jpg" alt="Bé cười bên mô hình LEGO lớn tự lắp" loading="lazy" width="560" height="459"></button><figcaption>Mô hình to nhất lớp</figcaption></figure>
+      <figure data-nhom="thi"><button type="button" data-full="anh/lop/thi-vex-quoc-gia.jpg" aria-label="Phóng to ảnh: Trận đấu VEX IQ cấp quốc gia"><img src="anh/lop/thi-vex-quoc-gia-s.jpg" alt="Học viên EVO thi đấu robot VEX IQ tại giải quốc gia" loading="lazy" width="560" height="373"></button><figcaption>Trận đấu VEX IQ cấp quốc gia</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-lam-theo-buoc.jpg" aria-label="Phóng to ảnh: Làm theo từng bước trên iPad"><img src="anh/lop/robo-lam-theo-buoc-s.jpg" alt="Bé lắp mô hình LEGO theo hướng dẫn trên iPad" loading="lazy" width="560" height="431"></button><figcaption>Làm theo từng bước trên iPad</figcaption></figure>
+      <figure data-nhom="art"><button type="button" data-full="anh/lop/art-phoi-mau.jpg" aria-label="Phóng to ảnh: Học cách phối màu"><img src="anh/lop/art-phoi-mau-s.jpg" alt="Bé chọn bảng màu trong ứng dụng vẽ" loading="lazy" width="560" height="431"></button><figcaption>Học cách phối màu</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-python.jpg" aria-label="Phóng to ảnh: Cả lớp chữa bài Python"><img src="anh/lop/coding-python-s.jpg" alt="Giáo viên giảng bài Python trên màn hình lớn cho cả lớp" loading="lazy" width="560" height="468"></button><figcaption>Cả lớp chữa bài Python</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-chim.jpg" aria-label="Phóng to ảnh: Chú chim LEGO"><img src="anh/lop/robo-chim-s.jpg" alt="Bé ôm chú chim LEGO tự lắp" loading="lazy" width="560" height="521"></button><figcaption>Chú chim LEGO</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-thap-den.jpg" aria-label="Phóng to ảnh: Tháp đèn tự sáng"><img src="anh/lop/robo-thap-den-s.jpg" alt="Bé ngồi trên sàn khoe mô hình tháp có đèn sáng" loading="lazy" width="560" height="521"></button><figcaption>Tháp đèn tự sáng</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-scratch.jpg" aria-label="Phóng to ảnh: Kéo thả khối lệnh Scratch"><img src="anh/lop/coding-scratch-s.jpg" alt="Bé ghép khối lệnh Scratch trên máy tính" loading="lazy" width="560" height="560"></button><figcaption>Kéo thả khối lệnh Scratch</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-spike.jpg" aria-label="Phóng to ảnh: Lắp LEGO SPIKE rồi lập trình"><img src="anh/lop/robo-spike-s.jpg" alt="Bé lắp robot LEGO SPIKE, bên cạnh là iPad để lập trình" loading="lazy" width="560" height="431"></button><figcaption>Lắp LEGO SPIKE rồi lập trình</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-may-bay.jpg" aria-label="Phóng to ảnh: Máy bay hai cánh"><img src="anh/lop/robo-may-bay-s.jpg" alt="Bé cầm mô hình máy bay LEGO có bánh xe" loading="lazy" width="560" height="479"></button><figcaption>Máy bay hai cánh</figcaption></figure>
+      <figure data-nhom="thi"><button type="button" data-full="anh/lop/robo-vex-iq.jpg" aria-label="Phóng to ảnh: Điều khiển robot VEX IQ"><img src="anh/lop/robo-vex-iq-s.jpg" alt="Học viên điều khiển robot VEX IQ trên sân tập" loading="lazy" width="560" height="459"></button><figcaption>Điều khiển robot VEX IQ</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-can-cau.jpg" aria-label="Phóng to ảnh: Cần cẩu biết chuyển động"><img src="anh/lop/robo-can-cau-s.jpg" alt="Bé khoe mô hình cần cẩu LEGO" loading="lazy" width="560" height="459"></button><figcaption>Cần cẩu biết chuyển động</figcaption></figure>
+      <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-thuc-hanh.jpg" aria-label="Phóng to ảnh: Giờ thực hành trên lớp"><img src="anh/lop/coding-thuc-hanh-s.jpg" alt="Lớp học lập trình tại EVO, mỗi bạn một máy" loading="lazy" width="560" height="538"></button><figcaption>Giờ thực hành trên lớp</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-quat.jpg" aria-label="Phóng to ảnh: Lập trình cho cánh quạt quay"><img src="anh/lop/robo-quat-s.jpg" alt="Bé lập trình trên iPad cho mô hình cánh quạt LEGO" loading="lazy" width="560" height="479"></button><figcaption>Lập trình cho cánh quạt quay</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-xe-cho-nguoi.jpg" aria-label="Phóng to ảnh: Xe chở nhân vật LEGO"><img src="anh/lop/robo-xe-cho-nguoi-s.jpg" alt="Bé cầm chiếc xe LEGO chở nhân vật" loading="lazy" width="560" height="476"></button><figcaption>Xe chở nhân vật LEGO</figcaption></figure>
+      <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-cau-truc.jpg" aria-label="Phóng to ảnh: Cẩu trục có đèn và động cơ"><img src="anh/lop/robo-cau-truc-s.jpg" alt="Bé ngồi khoe mô hình cẩu trục LEGO có đèn" loading="lazy" width="560" height="575"></button><figcaption>Cẩu trục có đèn và động cơ</figcaption></figure>
+    </div>
+    <div class="gmore"><button type="button" class="btn" id="gMore">Xem thêm ảnh</button></div>
+  </div>
+</section>
+<div class="lbx" id="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+  <button type="button" class="lbx-x" id="lbX" aria-label="Đóng">×</button>
+  <button type="button" class="lbx-n lbx-p" id="lbP" aria-label="Ảnh trước">‹</button>
+  <figure><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure>
+  <button type="button" class="lbx-n lbx-nx" id="lbN" aria-label="Ảnh sau">›</button>
+</div>
+
 <section class="trial" id="hoc-thu">
   <div class="wrap tg">
     <div class="rv">
@@ -1187,6 +1322,35 @@ var CONFIG = {
       return ok;
     });
   }
+
+
+  /* ---------- Thư viện ảnh: lọc, xem thêm, phóng to ---------- */
+  var gfig = $$('#ggrid figure'), gF = 'all', gOpen = false, LIM = innerWidth < 600 ? 8 : 12;
+  function gShow() {
+    var list = gfig.filter(function (f) { return gF === 'all' || f.dataset.nhom === gF; }), n = 0;
+    gfig.forEach(function (f) { f.hidden = true; });
+    list.forEach(function (f) { if (gOpen || n < LIM) { f.hidden = false; n++; } });
+    $('.gmore').hidden = gOpen || list.length <= LIM;
+  }
+  $$('.gtabs button').forEach(function (b) { b.addEventListener('click', function () {
+    $$('.gtabs button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    gF = b.dataset.f; gOpen = false; gShow();
+  }); });
+  $('#gMore').addEventListener('click', function () { gOpen = true; gShow(); });
+  gShow();
+  var lb = $('#lb'), li = $('#lbI'), lc = $('#lbC'), cur = 0, lbFrom = null;
+  function vis() { return gfig.filter(function (f) { return !f.hidden; }); }
+  function lbSet(i) { var v = vis(); cur = (i + v.length) % v.length; var f = v[cur], b = f.querySelector('button'); li.src = b.dataset.full; li.alt = f.querySelector('img').alt; lc.textContent = f.querySelector('figcaption').textContent; }
+  function lbOpen(f) { lbFrom = document.activeElement; lbSet(vis().indexOf(f)); lb.hidden = false; document.body.classList.add('lock'); $('#lbX').focus(); }
+  function lbClose() { lb.hidden = true; li.removeAttribute('src'); document.body.classList.remove('lock'); if (lbFrom) lbFrom.focus(); }
+  gfig.forEach(function (f) { f.querySelector('button').addEventListener('click', function () { lbOpen(f); }); });
+  $('#lbX').addEventListener('click', lbClose);
+  $('#lbP').addEventListener('click', function () { lbSet(cur - 1); });
+  $('#lbN').addEventListener('click', function () { lbSet(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+  document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowLeft') lbSet(cur - 1); if (e.key === 'ArrowRight') lbSet(cur + 1); });
+  var tx = null; lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) lbSet(cur + (dx < 0 ? 1 : -1)); tx = null; });
 
   /* ---------- Popup đăng ký (giống evo.edu.vn) ---------- */
   var md = $('#md'), pf = $('#popForm'), lastFocus = null, popShown = false, t0 = Date.now();

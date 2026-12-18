@@ -17,6 +17,7 @@ Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 - `sheetUrl`: Google Apps Script ghi đăng ký vào sheet "[EVO EDU | SALE] SITE SUBMITED" (cùng sheet với web evo.edu.vn)
 - Nếu cả hai cách đều lỗi, trang chuyển sang cho phụ huynh gửi thông tin qua Zalo
 - `ga4`, `metaPixel`: mã Google Analytics và Facebook Pixel
+- Logo, biểu tượng tab (`favicon.ico`) và biểu tượng app (`apple-touch-icon.png`, `icon-*.png`, `manifest.webmanifest`) làm từ logo EVO edu
 - `heroWords`: các câu chạy ở tiêu đề đầu trang
 - `routes`: lộ trình 6 năm của Coding, Robotics, Art (tên khóa, độ tuổi, thiết bị), đang khớp với web evo.edu.vn
 

@@ -12,8 +12,11 @@
 <meta property="og:description" content="Lộ trình 6 năm Coding, Robotics, Art tại Ecopark. Đăng ký cho con học thử miễn phí.">
 <meta property="og:image" content="https://kids.evo.edu.vn/anh/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3D5AFE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23FFD23F' stroke='%2314183A' stroke-width='5'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%2314183A'%3EEVO%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#337BBE">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
@@ -22,9 +25,10 @@
 </script>
 <style>
 :root{
-  --ink:#14183A; --ink-2:#454B6B; --mut:#7C819C;
-  --blue:#3D5AFE; --blue-t:#E9EDFF; --sun:#FFD23F; --sun-t:#FFF4C7;
-  --pink:#FF5FA2; --pink-t:#FFE6F1; --orange:#FF8A00; --orange-t:#FFEBD2; --mint:#22C3A0; --mint-t:#DDF7EF; --violet:#8B5CF6;
+  /* Màu theo logo EVO edu: xanh #337BBE, cam vàng #FBB12F, xám #565757 */
+  --ink:#15305A; --ink-2:#4B5A75; --mut:#7D879B;
+  --blue:#337BBE; --blue-t:#E8F1FA; --sun:#FBB12F; --sun-t:#FFF3DA;
+  --pink:#E8568C; --pink-t:#FDE7EF; --orange:#EE7F1E; --orange-t:#FDEBD6; --mint:#20A99A; --mint-t:#DDF4F1; --violet:#8B5CF6;
   --line:3px solid var(--ink); --shadow:6px 6px 0 var(--ink); --shadow-s:4px 4px 0 var(--ink);
   --f-h:"Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
   --f-b:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -70,6 +74,9 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .nav{display:flex;align-items:center;gap:24px;height:76px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px var(--f-h)}
 .logo b{background:var(--sun);border:var(--line);border-radius:14px;padding:0 10px;line-height:1.35;box-shadow:3px 3px 0 var(--ink)}
+.logo img{height:52px;width:auto}
+.foot .logo{background:#fff;border-radius:16px;padding:10px 16px;display:inline-flex;border:3px solid #fff}
+@media (max-width:520px){.logo img{height:42px}}
 .nav nav{display:flex;gap:22px;margin-left:auto}
 .nav nav a{text-decoration:none;font-weight:600;position:relative}
 .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .2s}
@@ -83,18 +90,18 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .hero .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.5px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000 0,transparent 85%)}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
 .hero h1{color:#fff;text-shadow:4px 4px 0 var(--ink)}
-.rot{display:inline-flex;align-items:center;background:var(--sun);color:var(--ink);text-shadow:none;border:var(--line);border-radius:18px;padding:0 .25em;box-shadow:var(--shadow-s);transform:rotate(-2deg);margin-top:.14em;min-height:1.15em;white-space:nowrap}
+.rot{display:inline-block;font-size:.74em;padding-top:.04em!important;background:var(--sun);color:var(--ink);text-shadow:none;border:var(--line);border-radius:18px;padding:0 .25em;box-shadow:var(--shadow-s);transform:rotate(-2deg);margin-top:.14em;min-height:1.15em;white-space:nowrap}
 .rot .caret{display:inline-block;width:.08em;height:.8em;background:var(--ink);margin-left:.06em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:#E6EAFF}
+.hero .lead{margin-top:26px;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:#EAF2FA}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-.hero-note{margin-top:18px;font-size:15.5px;color:#C9D2FF;display:flex;align-items:center;gap:10px}
-.hero-note i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(34,195,160,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,195,160,0)}100%{box-shadow:0 0 0 0 rgba(34,195,160,0)}}
+.hero-note{margin-top:18px;font-size:15.5px;color:#D6E6F5;display:flex;align-items:center;gap:10px}
+.hero-note i{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(32,169,154,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(32,169,154,0)}100%{box-shadow:0 0 0 0 rgba(32,169,154,0)}}
 .scene{position:relative;aspect-ratio:1/1;max-width:560px;justify-self:center;width:100%}
 .scene .blob{position:absolute;inset:6% 4% 4% 6%;background:var(--sun);border:var(--line);border-radius:46% 54% 50% 50% / 52% 46% 54% 48%;box-shadow:var(--shadow);animation:morph 12s ease-in-out infinite}
 @keyframes morph{50%{border-radius:54% 46% 44% 56% / 46% 56% 44% 54%}}
-.scene svg.bot{position:absolute;left:18%;top:10%;width:64%;height:auto;animation:hover 4s ease-in-out infinite}
+.scene .bot{position:absolute;left:23%;top:15%;width:54%;height:auto;animation:hover 4s ease-in-out infinite;filter:drop-shadow(6px 6px 0 rgba(21,48,90,.25))}
 @keyframes hover{50%{transform:translateY(-10px)}}
 .bot .eyes{transition:transform .15s ease-out}
 .bot .lid{transform-origin:180px 130px;animation:lid 5s infinite}
@@ -110,9 +117,11 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .c-art{right:-2%;top:8%;rotate:5deg;display:flex;align-items:center;gap:8px;animation-delay:-1.6s}
 .c-art span{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink)}
 .c-robo{right:2%;bottom:12%;rotate:-4deg;background:var(--pink);color:#fff;animation-delay:-3.2s}
-.c-robo small{color:#FFE3F0}
+.c-robo small{color:#FDE7EF}
 .wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;width:100%}
+.hero-grid > *{min-width:0}
 @media (max-width: 960px){ .hero-grid{grid-template-columns:1fr} .scene{max-width:440px;margin-top:10px} }
+@media (max-width: 600px){ .hero h1{font-size:clamp(34px,10vw,44px)} .rot{font-size:.8em} }
 
 /* PROMISES */
 .promise{padding:0;margin-top:-74px;position:relative;z-index:2}
@@ -168,7 +177,7 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .bento .ph:hover img{transform:scale(1.05)}
 .bento .ph .lbl{position:absolute;left:14px;bottom:14px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;font:700 15px var(--f-h);box-shadow:3px 3px 0 var(--ink)}
 .b1{grid-column:span 5}.b2{grid-column:span 7;min-height:290px}.b3{grid-column:span 4}.b4{grid-column:span 4}.b5{grid-column:span 4}.b6{grid-column:span 7;min-height:320px}.b7{grid-column:span 5}.b8{grid-column:span 6}.b9{grid-column:span 6}
-.bento .blue{background:var(--blue);color:#fff}.bento .blue p{color:#E0E5FF}
+.bento .blue{background:var(--blue);color:#fff}.bento .blue p{color:#E3EEF8}
 .bento .pink{background:var(--pink);color:#fff}.bento .pink p{color:#FFE6F1}
 .bento .mint{background:var(--mint-t)}
 .bento .dark{background:var(--ink);color:#fff}.bento .dark p{color:#C3C8E6}
@@ -221,7 +230,7 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .pl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
 .board{background:#fff;border:3px solid #fff;outline:3px solid var(--ink);border-radius:26px;padding:16px;box-shadow:10px 10px 0 var(--sun);max-width:460px;width:100%;justify-self:center}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:relative;aspect-ratio:1/1}
-.cell{background:var(--blue-t);border:2px solid #C9D1F7;border-radius:12px;display:grid;place-items:center;font-size:clamp(20px,4vw,30px)}
+.cell{background:var(--blue-t);border:2px solid #C6DCEF;border-radius:12px;display:grid;place-items:center;font-size:clamp(20px,4vw,30px)}
 .cell.rock{background:#E6E2DA;border-color:#CFC8BA}
 .cell.goal{background:var(--sun-t);border-color:#F2C94C}
 .cell.trail{background:#D6F5EC;border-color:#9FE3CF}
@@ -273,7 +282,7 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .phone .notch{width:90px;height:22px;background:var(--ink);border-radius:0 0 14px 14px;margin:-16px auto 12px}
 .phone .hdr{background:var(--blue);color:#fff;border-radius:18px;padding:14px 16px;border:2.5px solid var(--ink)}
 .phone .hdr b{display:block;font:800 19px var(--f-h)}
-.phone .hdr small{color:#D7DDFF;font-size:12.5px}
+.phone .hdr small{color:#DCEAF6;font-size:12.5px}
 .phone .row{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1.5px dashed #D9DCEA;font-size:14px}
 .phone .ok{font:700 12.5px var(--f-b);background:var(--mint-t);color:#0E7B62;border-radius:999px;padding:2px 10px}
 .phone .bu{font:700 12.5px var(--f-b);background:var(--sun-t);color:#8A6200;border-radius:999px;padding:2px 10px}
@@ -307,7 +316,7 @@ form .sub{color:var(--ink-2);font-size:15.5px;margin-bottom:22px}
 .f small{color:var(--mut);font-weight:400}
 input[type=text],input[type=tel],select,textarea{width:100%;height:52px;border:2.5px solid var(--ink);border-radius:14px;padding:0 14px;font:500 16px var(--f-b);color:var(--ink);background:#fff}
 textarea{height:88px;padding:12px 14px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px rgba(61,90,254,.25);border-color:var(--blue)}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px rgba(51,123,190,.25);border-color:var(--blue)}
 .f.bad input,.f.bad select{border-color:#E03131;background:#FFF5F5;animation:shake .3s}
 @keyframes shake{25%{translate:-5px 0}75%{translate:5px 0}}
 .f .err{display:none;color:#C92A2A;font-size:14px;margin-top:6px;font-weight:500}
@@ -378,7 +387,7 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
 
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="EVO Kids, về đầu trang"><b>EVO</b>Kids</a>
+    <a class="logo" href="#top" aria-label="EVO edu, về đầu trang"><img src="anh/logo-evo.png" alt="EVO edu Creative Technology School" width="173" height="56"></a>
     <nav aria-label="Mục chính">
       <a href="#mon-hoc">Môn học</a>
       <a href="#vi-sao">Vì sao chọn EVO</a>
@@ -408,50 +417,22 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
 
     <div class="scene" aria-hidden="true">
       <div class="blob"></div>
-      <svg class="bot" id="bot" viewBox="0 0 360 420" fill="none" stroke="#14183A" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-        <ellipse cx="180" cy="398" rx="110" ry="14" fill="#14183A" opacity=".18" stroke="none"/>
-        <line x1="180" y1="62" x2="180" y2="28"/>
-        <circle cx="180" cy="22" r="14" fill="#FF5FA2"/>
-        <rect x="52" y="112" width="26" height="54" rx="12" fill="#FF5FA2"/>
-        <rect x="282" y="112" width="26" height="54" rx="12" fill="#FF5FA2"/>
-        <rect x="70" y="62" width="220" height="158" rx="46" fill="#fff"/>
-        <rect x="98" y="88" width="164" height="104" rx="30" fill="#14183A"/>
-        <g class="eyes" id="eyes"><g class="lid">
-          <rect x="132" y="112" width="26" height="36" rx="13" fill="#6EF0FF" stroke="none"/>
-          <rect x="202" y="112" width="26" height="36" rx="13" fill="#6EF0FF" stroke="none"/>
-        </g></g>
-        <path d="M150 166 Q180 184 210 166" stroke="#6EF0FF" stroke-width="7"/>
-        <rect x="156" y="220" width="48" height="22" rx="6" fill="#fff"/>
-        <g class="wave-arm">
-          <path d="M100 268 C 60 250, 44 214, 40 182" stroke-width="16"/>
-          <path d="M100 268 C 60 250, 44 214, 40 182" stroke="#3D5AFE" stroke-width="7"/>
-          <circle cx="40" cy="172" r="18" fill="#FFD23F"/>
-        </g>
-        <path d="M260 268 C 300 280, 318 300, 326 322" stroke-width="16"/>
-        <path d="M260 268 C 300 280, 318 300, 326 322" stroke="#3D5AFE" stroke-width="7"/>
-        <circle cx="328" cy="330" r="18" fill="#FFD23F"/>
-        <rect x="92" y="240" width="176" height="120" rx="36" fill="#3D5AFE"/>
-        <rect x="134" y="264" width="92" height="44" rx="14" fill="#FFD23F"/>
-        <text x="180" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="26" fill="#14183A" stroke="none">EVO</text>
-        <circle cx="146" cy="334" r="8" fill="#22C3A0"/><circle cx="180" cy="334" r="8" fill="#FF5FA2"/><circle cx="214" cy="334" r="8" fill="#FF8A00"/>
-        <rect x="110" y="358" width="140" height="26" rx="13" fill="#fff"/>
-        <circle cx="132" cy="384" r="14" fill="#14183A"/><circle cx="180" cy="384" r="14" fill="#14183A"/><circle cx="228" cy="384" r="14" fill="#14183A"/>
-      </svg>
+      <img class="bot" id="bot" src="anh/linh-vat.png" alt="" width="492" height="620">
       <div class="chip c-code">Coding<span class="blk y">khi bấm cờ xanh</span><span class="blk b">đi tới 10 bước</span><span class="blk p">nói "Xin chào!"</span></div>
-      <div class="chip c-art">Art <span style="background:#FF5FA2"></span><span style="background:#FFD23F"></span><span style="background:#22C3A0"></span><span style="background:#3D5AFE"></span></div>
+      <div class="chip c-art">Art <span style="background:#E8568C"></span><span style="background:#FBB12F"></span><span style="background:#20A99A"></span><span style="background:#337BBE"></span></div>
       <div class="chip c-robo">Robotics<small>lắp, lập trình, thi đấu</small></div>
     </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80, 480 0, 720 30 S 1200 70, 1440 20 L1440 70 L0 70 Z" fill="#fff" stroke="#14183A" stroke-width="3"/></svg>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80, 480 0, 720 30 S 1200 70, 1440 20 L1440 70 L0 70 Z" fill="#fff" stroke="#15305A" stroke-width="3"/></svg>
 </section>
 
 <!-- ============ PROMISES ============ -->
 <section class="promise">
   <div class="wrap pgrid">
-    <div class="stk tilt rv"><div class="ic" style="background:var(--blue-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg></div><strong>Lộ trình 6 năm</strong><span>Mỗi năm 3 học phần: cơ bản, nâng cao, chuyên sâu.</span></div>
-    <div class="stk tilt rv d1"><div class="ic" style="background:var(--pink-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div><strong>Sản phẩm thật</strong><span>15 buổi mỗi học phần, kết thúc bằng sản phẩm con tự làm.</span></div>
-    <div class="stk tilt rv d2"><div class="ic" style="background:var(--mint-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#14A383" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><strong>Báo cáo 3 chặng</strong><span>Bố mẹ nhận đánh giá của giáo viên sau buổi 5, 10 và 15.</span></div>
-    <div class="stk tilt rv d3"><div class="ic" style="background:var(--orange-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#E07A00" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17V9l3-4h6l3 4v8"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg></div><strong>Đưa đón miễn phí</strong><span>Trung tâm hỗ trợ đưa đón để bố mẹ bớt lo giờ tan làm.</span></div>
+    <div class="stk tilt rv"><div class="ic" style="background:var(--blue-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#337BBE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-4h4v-4h4V8h4V4"/></svg></div><strong>Lộ trình 6 năm</strong><span>Mỗi năm 3 học phần: cơ bản, nâng cao, chuyên sâu.</span></div>
+    <div class="stk tilt rv d1"><div class="ic" style="background:var(--pink-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#E8568C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div><strong>Sản phẩm thật</strong><span>15 buổi mỗi học phần, kết thúc bằng sản phẩm con tự làm.</span></div>
+    <div class="stk tilt rv d2"><div class="ic" style="background:var(--mint-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#17907F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><strong>Báo cáo 3 chặng</strong><span>Bố mẹ nhận đánh giá của giáo viên sau buổi 5, 10 và 15.</span></div>
+    <div class="stk tilt rv d3"><div class="ic" style="background:var(--orange-t)"><svg viewBox="0 0 24 24" fill="none" stroke="#D46E14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17V9l3-4h6l3 4v8"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg></div><strong>Đưa đón miễn phí</strong><span>Trung tâm hỗ trợ đưa đón để bố mẹ bớt lo giờ tan làm.</span></div>
   </div>
 </section>
 
@@ -483,43 +464,43 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
     </div>
     <div class="progs">
       <article class="stk prog code tilt rv">
-        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#14183A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="30" y="10" width="160" height="104" rx="14" fill="#fff"/><rect x="44" y="24" width="132" height="76" rx="8" fill="#14183A"/><rect x="56" y="36" width="60" height="14" rx="5" fill="#FFAB19" stroke="none"/><rect x="70" y="56" width="70" height="14" rx="5" fill="#4C97FF" stroke="none"/><rect x="70" y="76" width="50" height="14" rx="5" fill="#9966FF" stroke="none"/><path d="M14 130 h192 l-14 -16 h-164 z" fill="#3D5AFE"/></svg></div>
+        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#15305A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="30" y="10" width="160" height="104" rx="14" fill="#fff"/><rect x="44" y="24" width="132" height="76" rx="8" fill="#15305A"/><rect x="56" y="36" width="60" height="14" rx="5" fill="#FFAB19" stroke="none"/><rect x="70" y="56" width="70" height="14" rx="5" fill="#4C97FF" stroke="none"/><rect x="70" y="76" width="50" height="14" rx="5" fill="#9966FF" stroke="none"/><path d="M14 130 h192 l-14 -16 h-164 z" fill="#337BBE"/></svg></div>
         <div class="bd">
           <span class="tag" style="background:var(--blue)">Coding</span>
           <h3>Từ gõ phím đến tự viết phần mềm</h3>
           <p>Tin học văn phòng, Scratch, làm game với GameMaker, làm app bằng Python, làm web rồi khoa học máy tính.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tự làm game, app, trang web của riêng mình</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rèn tư duy chia nhỏ vấn đề và tìm lỗi</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Có lớp luyện thi cho bạn thích thi đấu</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#337BBE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tự làm game, app, trang web của riêng mình</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#337BBE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rèn tư duy chia nhỏ vấn đề và tìm lỗi</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#337BBE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Có lớp luyện thi cho bạn thích thi đấu</li>
           </ul>
           <a class="btn" href="#lo-trinh" data-go="code">Xem lộ trình Coding</a>
         </div>
       </article>
       <article class="stk prog robo tilt rv d1">
-        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#14183A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="50" y="40" width="120" height="62" rx="12" fill="#FF8A00"/><rect x="72" y="16" width="76" height="34" rx="10" fill="#fff"/><circle cx="96" cy="33" r="6" fill="#14183A"/><circle cx="124" cy="33" r="6" fill="#14183A"/><circle cx="70" cy="112" r="20" fill="#14183A"/><circle cx="70" cy="112" r="7" fill="#FFD23F" stroke="none"/><circle cx="150" cy="112" r="20" fill="#14183A"/><circle cx="150" cy="112" r="7" fill="#FFD23F" stroke="none"/><path d="M170 62 h24 v-26"/><circle cx="194" cy="30" r="8" fill="#22C3A0"/><rect x="84" y="58" width="52" height="24" rx="6" fill="#fff"/></svg></div>
+        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#15305A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="50" y="40" width="120" height="62" rx="12" fill="#EE7F1E"/><rect x="72" y="16" width="76" height="34" rx="10" fill="#fff"/><circle cx="96" cy="33" r="6" fill="#15305A"/><circle cx="124" cy="33" r="6" fill="#15305A"/><circle cx="70" cy="112" r="20" fill="#15305A"/><circle cx="70" cy="112" r="7" fill="#FBB12F" stroke="none"/><circle cx="150" cy="112" r="20" fill="#15305A"/><circle cx="150" cy="112" r="7" fill="#FBB12F" stroke="none"/><path d="M170 62 h24 v-26"/><circle cx="194" cy="30" r="8" fill="#20A99A"/><rect x="84" y="58" width="52" height="24" rx="6" fill="#fff"/></svg></div>
         <div class="bd">
           <span class="tag" style="background:var(--orange)">Robotics</span>
           <h3>Lắp, lập trình và cho robot chạy thật</h3>
           <p>Bắt đầu từ 4 tuổi với LEGO SPIKE Essential, lên VEX GO rồi VEX IQ. Con lắp robot, lập trình cho robot làm nhiệm vụ và thi đấu.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#E07A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lớp 4 đến 5 bạn, giáo viên theo sát từng con</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#E07A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cuối khóa thi đấu theo đội, bố mẹ đến cổ vũ</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#E07A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Học làm việc nhóm và kiên nhẫn thử lại</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D46E14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lớp 4 đến 5 bạn, giáo viên theo sát từng con</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D46E14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cuối khóa thi đấu theo đội, bố mẹ đến cổ vũ</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#D46E14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Học làm việc nhóm và kiên nhẫn thử lại</li>
           </ul>
           <a class="btn" href="#lo-trinh" data-go="robo">Xem lộ trình Robotics</a>
         </div>
       </article>
       <article class="stk prog art tilt rv d2">
-        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#14183A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="40" y="12" width="120" height="126" rx="16" fill="#fff"/><path d="M58 104 C 70 70, 92 60, 104 82 S 136 96, 142 54" stroke="#FF5FA2" stroke-width="9"/><circle cx="72" cy="44" r="14" fill="#FFD23F"/><path d="M150 128 L198 40" stroke-width="12"/><path d="M150 128 L198 40" stroke="#22C3A0" stroke-width="5"/><path d="M144 140 l4 -16 10 6 z" fill="#14183A"/></svg></div>
+        <div class="art"><svg viewBox="0 0 220 150" fill="none" stroke="#15305A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="40" y="12" width="120" height="126" rx="16" fill="#fff"/><path d="M58 104 C 70 70, 92 60, 104 82 S 136 96, 142 54" stroke="#E8568C" stroke-width="9"/><circle cx="72" cy="44" r="14" fill="#FBB12F"/><path d="M150 128 L198 40" stroke-width="12"/><path d="M150 128 L198 40" stroke="#20A99A" stroke-width="5"/><path d="M144 140 l4 -16 10 6 z" fill="#15305A"/></svg></div>
         <div class="bd">
           <span class="tag" style="background:var(--pink)">Art</span>
           <h3>Vẽ, thiết kế và sáng tạo trên máy</h3>
           <p>Từ nghệ thuật thị giác, thiết kế đồ họa đến hoạt hình kỹ thuật số và thiết kế tương tác.</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mỗi học phần là một bộ tác phẩm mang về khoe</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kết hợp óc thẩm mỹ với công cụ số</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hợp với bạn mê vẽ và tò mò về máy tính</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#E8568C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mỗi học phần là một bộ tác phẩm mang về khoe</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#E8568C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kết hợp óc thẩm mỹ với công cụ số</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="#E8568C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hợp với bạn mê vẽ và tò mò về máy tính</li>
           </ul>
           <a class="btn" href="#lo-trinh" data-go="art">Xem lộ trình Art</a>
         </div>
@@ -755,7 +736,7 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="logo" href="#top"><b>EVO</b>Creative Technology School</a>
+      <a class="logo" href="#top"><img src="anh/logo-evo.png" alt="EVO edu Creative Technology School" width="173" height="56"></a>
       <p class="slogan">Dạy bằng tâm, dẫn lối bằng công nghệ.</p>
     </div>
     <div>
@@ -896,7 +877,7 @@ var CONFIG = {
   function confetti(x, y) {
     if (calm) return;
     cv.width = innerWidth; cv.height = innerHeight;
-    var cols = ['#3D5AFE', '#FFD23F', '#FF5FA2', '#22C3A0', '#FF8A00'];
+    var cols = ['#337BBE', '#FBB12F', '#E8568C', '#20A99A', '#EE7F1E'];
     for (var i = 0; i < 140; i++) parts.push({ x: x, y: y, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, s: 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[i % 5], t: 0 });
     if (!raf) tick();
   }
@@ -917,7 +898,7 @@ var CONFIG = {
   ]; // [hàng, cột, hướng 0 lên 1 phải 2 xuống 3 trái]
   var grid = $('#grid'), plist = $('#plist'), pmsg = $('#pmsg'), lv = 0, prog = [], st, robEl, running = false, solved = [];
   var NAMES = { f: '↑ Đi tới', l: '↺ Quay trái', r: '↻ Quay phải' };
-  var BOT = '<svg viewBox="0 0 60 60" fill="none" stroke="#14183A" stroke-width="4" stroke-linejoin="round"><path d="M30 4 L38 14 H22 Z" fill="#FF5FA2"/><rect x="10" y="14" width="40" height="30" rx="10" fill="#3D5AFE"/><rect x="17" y="21" width="26" height="14" rx="5" fill="#14183A"/><circle cx="25" cy="28" r="3" fill="#6EF0FF" stroke="none"/><circle cx="35" cy="28" r="3" fill="#6EF0FF" stroke="none"/><circle cx="18" cy="50" r="6" fill="#14183A"/><circle cx="42" cy="50" r="6" fill="#14183A"/></svg>';
+  var BOT = '<svg viewBox="0 0 60 60" fill="none" stroke="#15305A" stroke-width="4" stroke-linejoin="round"><path d="M30 4 L38 14 H22 Z" fill="#E8568C"/><rect x="10" y="14" width="40" height="30" rx="10" fill="#337BBE"/><rect x="17" y="21" width="26" height="14" rx="5" fill="#15305A"/><circle cx="25" cy="28" r="3" fill="#6EF0FF" stroke="none"/><circle cx="35" cy="28" r="3" fill="#6EF0FF" stroke="none"/><circle cx="18" cy="50" r="6" fill="#15305A"/><circle cx="42" cy="50" r="6" fill="#15305A"/></svg>';
   function rock(r, c) { return LEVELS[lv].rocks.some(function (k) { return k[0] === r && k[1] === c; }); }
   function draw() {
     var L = LEVELS[lv], h = '';

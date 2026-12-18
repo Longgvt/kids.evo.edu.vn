@@ -105,15 +105,16 @@ export default async function handler(req, res) {
 
   const model = process.env.GEMINI_MODEL || MODEL_DEFAULT;
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    // Gemini 3 "suy nghĩ" trước khi trả lời và phần suy nghĩ cũng tính vào giới hạn chữ,
+    // nên đặt mức suy nghĩ thấp và nới giới hạn để câu trả lời không bị cắt giữa chừng.
+    const goi = (cfg) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: LUAT }] },
-        contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 500 }
-      })
+      body: JSON.stringify({ system_instruction: { parts: [{ text: LUAT }] }, contents, generationConfig: cfg })
     });
+    const cfg = { temperature: 0.4, maxOutputTokens: 2048 };
+    let r = await goi({ ...cfg, thinkingConfig: { thinkingLevel: 'low' } });
+    if (r.status === 400) r = await goi(cfg); // mẫu không nhận mức suy nghĩ: gọi lại không kèm
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       console.error('Gemini lỗi', r.status, JSON.stringify(j).slice(0, 500));
@@ -121,6 +122,8 @@ export default async function handler(req, res) {
     }
     const text = ((j.candidates || [])[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
     if (!text) return res.status(502).json({ error: 'Trợ lý tạm thời chưa trả lời được.' });
+    if ((j.candidates || [])[0]?.finishReason === 'MAX_TOKENS') // vẫn bị cắt: không để câu dở dang
+      return res.status(200).json({ reply: text.replace(/[^.!?…\n]*$/, '').trim() + '\n\nĐể được tư vấn đầy đủ, bố mẹ gọi hoặc nhắn Zalo **0847 432 432** giúp EVO nhé.' });
     return res.status(200).json({ reply: text });
   } catch (e) {
     console.error('Gọi Gemini thất bại', e);

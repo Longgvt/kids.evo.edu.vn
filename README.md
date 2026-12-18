@@ -18,4 +18,4 @@ Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 - `heroWords`: các câu chạy ở tiêu đề đầu trang
 - `routes`: tên từng năm học của Coding, Robotics, Art
 
-Ảnh lớp học lấy từ bản Nuxt cũ, đã thu nhỏ để trang tải nhanh. Bản Nuxt cũ vẫn còn trong lịch sử Git, gắn nhãn `ban-nuxt-cu`.
+Ảnh lớp học lấy từ bản Nuxt cũ, đã thu nhỏ để trang tải nhanh. Bản Nuxt cũ vẫn còn trong lịch sử Git, ở commit `ffd4e18` ("update ui").

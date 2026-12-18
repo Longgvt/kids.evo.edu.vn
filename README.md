@@ -34,3 +34,7 @@ Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 ## Popup đăng ký học thử
 
 Giống evo.edu.vn: tự hiện một lần mỗi phiên khi phụ huynh xem khoảng 22 giây, đọc quá nửa trang hoặc định rời trang (máy tính). Không hiện khi đã đăng ký, đang điền form hoặc đang chat. Nút "Học thử miễn phí" trên đầu trang cũng mở popup này.
+
+## Ảnh lớp học
+
+Ảnh thật nằm trong `anh/lop/` (mỗi ảnh 2 cỡ: `-s.jpg` để hiển thị, bản không `-s` để phóng to). Các chỗ dùng ảnh: dải ảnh chạy, thẻ 3 môn, mục Vì sao chọn EVO, mục Thi đấu (`#thi-dau`) và Thư viện ảnh (`#anh-lop`, lọc theo môn). Thêm ảnh: chép 2 cỡ vào `anh/lop/` rồi thêm một dòng `<figure data-nhom="code|robo|art|thi">` trong `#ggrid` giống các dòng sẵn có.

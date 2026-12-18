@@ -12,7 +12,7 @@ const hits = new Map();
 
 const KIEN_THUC = `
 THÔNG TIN TRUNG TÂM
-- Tên: EVO Creative Technology School (EVO edu), dạy Coding, Robotics và Art (mỹ thuật số) cho trẻ từ 4 tuổi.
+- Tên: EVO Creative Technology School (EVO Edu), dạy Coding, Robotics và Art (mỹ thuật số) cho trẻ từ 4 tuổi.
 - Địa chỉ: 75A Thủy Nguyên, Khu đô thị Ecopark, Văn Giang, Hưng Yên.
 - Hotline và Zalo: 0847 432 432. Email: contact@evo.edu.vn. Website: evo.edu.vn, kids.evo.edu.vn.
 - Slogan: Dạy bằng tâm, dẫn lối bằng công nghệ.
@@ -32,7 +32,7 @@ LỘ TRÌNH CODING
 3. Lập trình Game (từ 10 tuổi): làm game 2D với GameMaker Studio.
 4. Lập trình App Mobile (từ 12 tuổi): dùng Python xây dựng ứng dụng điện thoại.
 5. Lập trình Web (từ 13 tuổi): HTML, CSS, JavaScript, đưa website lên mạng.
-6. Khoa học máy tính (từ 14 tuổi): thuật toán, cấu trúc dữ liệu, nền tảng AI.
+6. Khoa học máy tính (từ 14 tuổi, ngôn ngữ Python): thuật toán, cấu trúc dữ liệu, nền tảng AI.
 
 LỘ TRÌNH ROBOTICS
 1. Nhập môn Robotics (từ 4 tuổi): LEGO Education SPIKE Essential, lắp ráp, kể chuyện, điều khiển đơn giản.

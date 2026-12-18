@@ -193,7 +193,7 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .rtabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
 .rtab{height:52px;padding:0 22px;border-radius:999px;border:var(--line);background:#fff;font:700 18px var(--f-h);cursor:pointer;box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
 .rtab[aria-selected="true"]{background:var(--c);color:#fff}
-.stairs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;min-height:420px;list-style:none;padding:0;margin:0}
+.stairs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;min-height:440px;list-style:none;padding:0;margin:0}
 .stairs[hidden]{display:none}
 .step{position:relative;border:var(--line);border-radius:20px 20px 10px 10px;box-shadow:var(--shadow-s);background:#fff;padding:16px 14px;display:flex;flex-direction:column;transform-origin:bottom;transition:transform .6s var(--ease), opacity .4s}
 .stairs:not(.grown) .step{transform:scaleY(.15);opacity:0}
@@ -201,8 +201,9 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .step .n{width:44px;height:44px;border-radius:50%;border:var(--line);display:grid;place-items:center;font:800 20px var(--f-h);background:var(--c);color:#fff;margin-bottom:10px;flex:none}
 .step .yr{font:600 14px var(--f-b);color:var(--mut)}
 .step .nm{font:800 19px/1.15 var(--f-h);margin-top:2px}
-.step.soon .nm{color:var(--mut);font-weight:700}
-.step.s1{height:150px}.step.s2{height:190px}.step.s3{height:235px}.step.s4{height:280px}.step.s5{height:330px}.step.s6{height:385px;background:var(--sun)}
+.step .eq{display:inline-block;margin-top:8px;font:600 12.5px var(--f-b);border:2px solid var(--ink);border-radius:8px;padding:1px 8px;background:var(--blue-t)}
+.step.s6 .eq{background:#fff}
+.step.s1{height:205px}.step.s2{height:240px}.step.s3{height:275px}.step.s4{height:310px}.step.s5{height:350px}.step.s6{height:395px;background:var(--sun)}
 .step.s6::after{content:"🏆";position:absolute;top:-50px;right:6px;font-size:40px}
 .road-note{margin-top:24px;color:var(--ink-2)}
 @media (max-width: 820px){
@@ -397,7 +398,7 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
   <div class="wrap hero-grid">
     <div>
       <h1>Con không chỉ dùng công nghệ.<br><span class="rot" aria-live="polite"><span id="rotText">Con tạo ra game</span><span class="caret" aria-hidden="true"></span></span></h1>
-      <p class="lead">Lập trình, robot và mỹ thuật số cho trẻ theo lộ trình 6 năm, ngay tại Ecopark. Mỗi học phần con tự làm ra một sản phẩm, bố mẹ nhận báo cáo tiến bộ sau từng chặng.</p>
+      <p class="lead">Lập trình, robot và mỹ thuật số cho trẻ từ 4 tuổi, theo lộ trình 6 năm, ngay tại Ecopark. Mỗi học phần con tự làm ra một sản phẩm, bố mẹ nhận báo cáo tiến bộ sau từng chặng.</p>
       <div class="hero-cta">
         <a class="btn btn-sun" href="#hoc-thu">Đăng ký học thử miễn phí</a>
         <a class="btn js-call" href="tel:0847432432"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0847 432 432</a>
@@ -486,7 +487,7 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
         <div class="bd">
           <span class="tag" style="background:var(--blue)">Coding</span>
           <h3>Từ gõ phím đến tự viết phần mềm</h3>
-          <p>Tin học văn phòng, Scratch, làm game, làm app, làm web rồi khoa học máy tính.</p>
+          <p>Tin học văn phòng, Scratch, làm game với GameMaker, làm app bằng Python, làm web rồi khoa học máy tính.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tự làm game, app, trang web của riêng mình</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rèn tư duy chia nhỏ vấn đề và tìm lỗi</li>
@@ -500,7 +501,7 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
         <div class="bd">
           <span class="tag" style="background:var(--orange)">Robotics</span>
           <h3>Lắp, lập trình và cho robot chạy thật</h3>
-          <p>Lớp nhỏ 4 đến 5 bạn, học với bộ VEX GO và iPad. Con lắp robot rồi lập trình cho robot làm nhiệm vụ.</p>
+          <p>Bắt đầu từ 4 tuổi với LEGO SPIKE Essential, lên VEX GO rồi VEX IQ. Con lắp robot, lập trình cho robot làm nhiệm vụ và thi đấu.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#E07A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lớp 4 đến 5 bạn, giáo viên theo sát từng con</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#E07A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cuối khóa thi đấu theo đội, bố mẹ đến cổ vũ</li>
@@ -514,7 +515,7 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
         <div class="bd">
           <span class="tag" style="background:var(--pink)">Art</span>
           <h3>Vẽ, thiết kế và sáng tạo trên máy</h3>
-          <p>Mỹ thuật số từ hình khối, màu sắc đến tự tạo ra những tác phẩm hình ảnh hoàn chỉnh.</p>
+          <p>Từ nghệ thuật thị giác, thiết kế đồ họa đến hoạt hình kỹ thuật số và thiết kế tương tác.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mỗi học phần là một bộ tác phẩm mang về khoe</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF5FA2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kết hợp óc thẩm mỹ với công cụ số</li>
@@ -738,11 +739,12 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
   <div class="wrap">
     <div class="sec-head c rv"><span class="kick">Hỏi đáp</span><h2>Bố mẹ thường hỏi</h2></div>
     <div class="faq-list">
+      <details class="rv"><summary>Con mấy tuổi thì học được?</summary><p>Robotics nhận bé từ 4 tuổi, Coding từ 6 tuổi, Art từ 7 tuổi. Mỗi năm học có độ tuổi gợi ý riêng, xem ở phần Lộ trình. Sau buổi học thử, giáo viên tư vấn con nên bắt đầu từ năm nào.</p></details>
       <details class="rv"><summary>Con chưa biết gì về máy tính có học được không?</summary><p>Được. Lộ trình nào cũng bắt đầu từ năm 1, phần cơ bản. Buổi học thử giúp giáo viên biết con đang ở đâu để xếp lớp phù hợp.</p></details>
       <details class="rv"><summary>Bao lâu thì con làm được sản phẩm?</summary><p>Ngay từ những buổi đầu con đã làm ra sản phẩm nhỏ. Mỗi học phần 15 buổi kết thúc bằng một sản phẩm hoàn chỉnh con tự làm.</p></details>
       <details class="rv"><summary>Làm sao bố mẹ biết con có tiến bộ?</summary><p>Sau buổi 5 và buổi 10 giáo viên gửi đánh giá checkpoint, buổi 15 có nhận xét cuối khóa. Bố mẹ còn xem điểm danh và nhận xét từng buổi trên sổ liên lạc điện tử.</p></details>
       <details class="rv"><summary>Con nghỉ một buổi thì sao?</summary><p>Bố mẹ báo lễ tân, trung tâm sẽ xếp cho con học bù buổi đó ở lớp có cùng nội dung.</p></details>
-      <details class="rv"><summary>Lớp Robotics có bao nhiêu bạn?</summary><p>Mỗi lớp 4 đến 5 bạn, học với bộ VEX GO và iPad. Cuối khóa các con thi đấu theo đội, bố mẹ được mời đến xem.</p></details>
+      <details class="rv"><summary>Lớp Robotics có bao nhiêu bạn?</summary><p>Mỗi lớp 4 đến 5 bạn. Tùy năm học, các con dùng bộ LEGO SPIKE Essential, VEX GO hoặc VEX IQ. Cuối khóa các con thi đấu theo đội, bố mẹ được mời đến xem.</p></details>
       <details class="rv"><summary>Học phí bao nhiêu?</summary><p>Học phí tùy môn và gói học. Sau buổi học thử, EVO tư vấn lộ trình và báo học phí cụ thể cho bố mẹ.</p></details>
       <details class="rv"><summary>EVO ở đâu?</summary><p>75A Thủy Nguyên, Khu đô thị Ecopark, Văn Giang, Hưng Yên. Trung tâm hỗ trợ đưa đón miễn phí.</p></details>
     </div>
@@ -790,11 +792,14 @@ var CONFIG = {
   metaPixel: '',               // mã Facebook Pixel, ví dụ '123456789012345'
   // Chữ chạy ở tiêu đề đầu trang
   heroWords: ['Con tạo ra game', 'Con lập trình robot', 'Con làm app đầu tiên', 'Con vẽ tranh số'],
-  // Tên từng năm học. Năm nào chưa có tên thì để '' (trang chỉ ghi "Năm 5", "Năm 6")
+  // Lộ trình 6 năm (đồng bộ với web evo.edu.vn): tên khóa, độ tuổi, thiết bị/phần mềm
   routes: {
-    code: ['Tin học văn phòng', 'Lập trình Scratch', 'Lập trình game', 'Lập trình app', 'Lập trình web', 'Khoa học máy tính'],
-    robo: ['Nhập môn Robot', 'Khám phá robot', 'Điều khiển robot', 'Tự động robot', '', ''],
-    art:  ['Visual art', 'Visual creator', '', '', '', '']
+    code: [['Tin học văn phòng', 'từ 6 tuổi', ''], ['Lập trình Scratch', 'từ 8 tuổi', 'Scratch'], ['Lập trình Game', 'từ 10 tuổi', 'GameMaker Studio'],
+           ['Lập trình App Mobile', 'từ 12 tuổi', 'Python'], ['Lập trình Web', 'từ 13 tuổi', 'HTML, CSS, JavaScript'], ['Khoa học máy tính', 'từ 14 tuổi', '']],
+    robo: [['Nhập môn Robotics', 'từ 4 tuổi', 'LEGO SPIKE Essential'], ['Sáng tạo Robotics', 'từ 7 tuổi', 'VEX GO'], ['Ứng dụng Robotics', 'từ 9 tuổi', 'VEX IQ'],
+           ['Điều khiển Robotics', 'từ 11 tuổi', 'VEX IQ'], ['Thách thức Robotics', 'từ 13 tuổi', ''], ['Đấu trường Robotics', 'từ 15 tuổi', '']],
+    art:  [['Nghệ thuật thị giác', 'từ 7 tuổi', ''], ['Sáng tạo hình ảnh', 'từ 8 tuổi', ''], ['Thiết kế đồ họa', 'từ 9 tuổi', ''],
+           ['Thiết kế đa phương tiện', 'từ 11 tuổi', ''], ['Hoạt hình kỹ thuật số', 'từ 13 tuổi', ''], ['Thiết kế tương tác', 'từ 15 tuổi', '']]
   }
 };
 /* ==================================================================== */
@@ -848,8 +853,9 @@ var CONFIG = {
   /* ---------- Bậc thang lộ trình ---------- */
   $$('.stairs').forEach(function (ol) {
     var list = CONFIG.routes[ol.getAttribute('data-route')] || [];
-    ol.innerHTML = list.map(function (name, i) {
-      return '<li class="step s' + (i + 1) + (name ? '' : ' soon') + '"><span class="n">' + (i + 1) + '</span><div><div class="yr">' + (name ? 'Năm ' + (i + 1) : '') + '</div><div class="nm">' + (name || 'Năm ' + (i + 1)) + '</div></div></li>';
+    ol.innerHTML = list.map(function (c, i) {
+      return '<li class="step s' + (i + 1) + '"><span class="n">' + (i + 1) + '</span><div><div class="yr">Năm ' + (i + 1) + ' · ' + c[1] + '</div><div class="nm">' + c[0] + '</div>' +
+        (c[2] ? '<div class="eq">' + c[2] + '</div>' : '') + '</div></li>';
     }).join('');
   });
   function grow(ol) { ol.classList.remove('grown'); void ol.offsetWidth; ol.classList.add('grown'); }
@@ -857,8 +863,7 @@ var CONFIG = {
   if (io) new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { roadSeen = true; grow($('.stairs:not([hidden])')); o.disconnect(); } }); }, { threshold: .3 }).observe($('#lo-trinh'));
   else $$('.stairs').forEach(function (o) { o.classList.add('grown'); });
   function note(k) {
-    var miss = (CONFIG.routes[k] || []).some(function (n) { return !n; });
-    $('#roadNote').textContent = miss ? 'Nội dung các năm tiếp theo được giáo viên tư vấn chi tiết khi con học tới.' : '';
+    $('#roadNote').textContent = 'Độ tuổi là gợi ý để bắt đầu. Sau buổi học thử, giáo viên tư vấn con nên vào năm nào.';
   }
   var rtabs = $$('.rtab');
   function pick(t) {
@@ -971,9 +976,9 @@ var CONFIG = {
   });
   draw(); listDraw();
 
-  /* ---------- Năm sinh 3 đến 16 tuổi ---------- */
+  /* ---------- Năm sinh 4 đến 17 tuổi ---------- */
   var y0 = new Date().getFullYear(), sel = $('#ns');
-  for (var y = y0 - 3; y >= y0 - 16; y--) sel.insertAdjacentHTML('beforeend', '<option value="' + y + '">' + y + ' (' + (y0 - y) + ' tuổi)</option>');
+  for (var y = y0 - 4; y >= y0 - 17; y--) sel.insertAdjacentHTML('beforeend', '<option value="' + y + '">' + y + ' (' + (y0 - y) + ' tuổi)</option>');
 
   /* ---------- Nguồn truy cập + đo lường ---------- */
   var qs = new URLSearchParams(location.search);

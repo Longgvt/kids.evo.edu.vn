@@ -1,85 +1,21 @@
-# Nuxt.js Project for kids.evo.edu.vn
+# Landing page kids.evo.edu.vn (bản tĩnh)
 
-This is a [Nuxt.js](https://nuxt.com/) v4 project for the [kids.evo.edu.vn](https://kids.evo.edu.vn) website.
+Trang một file `index.html` kèm thư mục ảnh `anh/`, không cần cài đặt hay build.
 
-## Tech Stack
+## Đưa lên hosting (Tenten cPanel)
 
-*   **Framework:** [Nuxt.js](https://nuxt.com/)
-*   **UI Framework:** [Element Plus](https://element-plus.org/)
-*   **Styling:** [Tailwind CSS](https://tailwindcss.com/) & [Sass](https://sass-lang.com/)
-*   **SEO:**
-    *   [@nuxtjs/sitemap](https://sitemap.nuxtjs.org/) for sitemap generation.
-    *   [@nuxtjs/robots](https://robots.nuxtjs.org/) for `robots.txt` management.
-    *   [nuxt-schema-org](https://unhead.unjs.io/schema-org/) for structured data (Schema.org).
+1. cPanel → **Subdomains**: tạo `kids` cho `evo.edu.vn` (thư mục gốc ví dụ `public_html/kids`).
+2. **File Manager** → mở thư mục đó → tải lên `index.html` và cả thư mục `anh/` (hoặc tải cả repo về rồi tải lên).
+3. **SSL/TLS Status (AutoSSL)** → cấp SSL cho `kids.evo.edu.vn`.
 
-## Setup
+## Sửa nhanh
 
-Make sure to install the dependencies:
+Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 
-```bash
-# npm
-npm install
+- `hotline`, `zalo`: số điện thoại và Zalo của trung tâm
+- `endpoint`: link nhận form (Google Apps Script). Để trống thì phụ huynh gửi thông tin qua Zalo
+- `ga4`, `metaPixel`: mã Google Analytics và Facebook Pixel
+- `heroWords`: các câu chạy ở tiêu đề đầu trang
+- `routes`: tên từng năm học của Coding, Robotics, Art
 
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview the production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-For more information on deployment, check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment).
+Ảnh lớp học lấy từ bản Nuxt cũ, đã thu nhỏ để trang tải nhanh. Bản Nuxt cũ vẫn còn trong lịch sử Git, gắn nhãn `ban-nuxt-cu`.

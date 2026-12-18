@@ -370,6 +370,49 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
   .mbar svg{width:18px;height:18px}
 }
 
+
+/* ---------- Trợ lý AI ---------- */
+.cb-fab{position:fixed;right:20px;bottom:22px;z-index:45;width:68px;height:68px;border-radius:50%;border:var(--line);background:var(--sun);box-shadow:var(--shadow-s);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .2s var(--ease)}
+.cb-fab:hover{transform:translateY(-3px) rotate(-4deg)}
+.cb-fab img{width:48px;height:auto}
+.cb-fab .dot{position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;background:var(--pink);border:3px solid #fff}
+.cb-tip{position:fixed;right:98px;bottom:36px;z-index:45;background:#fff;border:var(--line);border-radius:16px 16px 4px 16px;box-shadow:var(--shadow-s);padding:8px 14px;font:700 15px var(--f-h);max-width:240px;cursor:pointer;animation:pop .4s var(--ease)}
+.cb-tip[hidden]{display:none}
+.cb{position:fixed;right:20px;bottom:22px;z-index:50;width:min(400px,calc(100vw - 24px));height:min(620px,calc(100vh - 110px));background:#fff;border:var(--line);border-radius:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transform-origin:bottom right;animation:cbIn .3s var(--ease)}
+.cb[hidden]{display:none}
+@keyframes cbIn{from{transform:scale(.6);opacity:0}}
+.cb-h{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--blue);color:#fff;border-bottom:var(--line)}
+.cb-h img{width:44px;height:auto;background:#fff;border-radius:50%;border:2.5px solid var(--ink);padding:4px}
+.cb-h b{display:block;font:800 19px/1.1 var(--f-h)}
+.cb-h small{color:#DCEAF6;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.cb-h small i{width:8px;height:8px;border-radius:50%;background:#5BE3B4}
+.cb-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:2.5px solid #fff;background:transparent;color:#fff;font:800 20px/1 var(--f-h);cursor:pointer}
+.cb-b{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;background:var(--blue-t)}
+.cb-m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.5;border:2px solid var(--ink);word-wrap:break-word}
+.cb-m.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.cb-m.me{align-self:flex-end;background:var(--sun);border-bottom-right-radius:4px}
+.cb-m.err{background:#FFF0F0;border-color:#C92A2A}
+.cb-m ul{margin:6px 0;padding-left:18px}.cb-m p+p{margin-top:6px}
+.cb-m a{font-weight:700;color:var(--blue)}
+.cb-typing{display:inline-flex;gap:4px}.cb-typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1s infinite}.cb-typing i:nth-child(2){animation-delay:.15s}.cb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.4}}
+.cb-q{display:flex;gap:8px;flex-wrap:wrap;padding:8px 14px 0;background:#fff}
+.cb-q button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;font:600 13.5px var(--f-b);cursor:pointer;color:var(--ink)}
+.cb-q button:hover{background:var(--blue-t)}
+.cb-f{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:2px solid #E3E8F2}
+.cb-f textarea{flex:1;resize:none;height:46px;max-height:110px;border:2.5px solid var(--ink);border-radius:14px;padding:11px 12px;font:500 15px var(--f-b);color:var(--ink)}
+.cb-f button{width:48px;height:46px;border-radius:14px;border:var(--line);background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}
+.cb-f button:disabled{opacity:.5}
+.cb-f svg{width:20px;height:20px}
+.cb-cta{display:flex;gap:8px;padding:0 12px 10px;background:#fff}
+.cb-cta a{flex:1;white-space:nowrap;text-align:center;font:700 14px var(--f-h);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:6px 8px;color:var(--ink)}
+.cb-cta a.go{background:var(--sun)}
+.cb-note{font-size:11.5px;color:var(--mut);text-align:center;padding:0 12px 8px;background:#fff}
+@media (max-width: 760px){
+  .cb-fab{bottom:84px;right:14px;width:60px;height:60px}.cb-fab img{width:42px}
+  .cb-tip{bottom:96px;right:84px}
+  .cb{right:8px;left:8px;width:auto;bottom:8px;height:calc(100vh - 16px);height:calc(100dvh - 16px)}
+}
 /* confetti */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 
@@ -753,6 +796,23 @@ footer{background:var(--ink);color:#fff;padding:60px 0 120px}
   </div>
 </footer>
 
+
+<!-- ============ TRỢ LÝ AI ============ -->
+<button class="cb-fab" id="cbFab" type="button" aria-label="Mở trợ lý EVO" aria-expanded="false" aria-controls="cb"><img src="anh/tro-ly.png" alt=""><span class="dot" aria-hidden="true"></span></button>
+<div class="cb-tip" id="cbTip" hidden>Bố mẹ cần tư vấn môn học cho con? Hỏi EVO nhé!</div>
+<div class="cb" id="cb" role="dialog" aria-label="Trợ lý EVO" hidden>
+  <div class="cb-h"><img src="anh/tro-ly.png" alt=""><div><b>Trợ lý EVO</b><small><i></i>Trả lời ngay, có lễ tân hỗ trợ khi cần</small></div><button class="cb-x" id="cbX" type="button" aria-label="Đóng">×</button></div>
+  <div class="cb-b" id="cbB" aria-live="polite"></div>
+  <div class="cb-q" id="cbQ">
+    <button type="button">Con 7 tuổi nên học môn nào?</button>
+    <button type="button">Học thử như thế nào?</button>
+    <button type="button">Học phí bao nhiêu?</button>
+    <button type="button">Con nghỉ học thì sao?</button>
+  </div>
+  <form class="cb-f" id="cbF"><textarea id="cbI" rows="1" maxlength="600" placeholder="Bố mẹ nhập câu hỏi…" aria-label="Câu hỏi"></textarea><button type="submit" id="cbS" aria-label="Gửi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></form>
+  <div class="cb-cta"><a class="go" href="#hoc-thu" id="cbGo">Học thử miễn phí</a><a class="js-call" href="tel:0847432432">Gọi lễ tân</a><a class="js-zalo" href="https://zalo.me/0847432432" target="_blank" rel="noopener">Zalo</a></div>
+  <p class="cb-note">Trợ lý dùng AI nên có thể chưa chính xác. Học phí và lịch học, lễ tân EVO sẽ tư vấn trực tiếp.</p>
+</div>
 <nav class="mbar" id="mbar" aria-label="Liên hệ nhanh">
   <a class="js-call" href="tel:0847432432"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Gọi</a>
   <a class="js-zalo" href="https://zalo.me/0847432432" target="_blank" rel="noopener">Zalo</a>
@@ -769,6 +829,7 @@ var CONFIG = {
   // Ghi vào Google Sheet "[EVO EDU | SALE] SITE SUBMITED" (cùng sheet với web evo.edu.vn)
   sheetUrl: 'https://script.google.com/macros/s/AKfycbydywmeMsSh1EIPb7UlYid8g5z0Hh2qa-rE2NPVxIblqpyJiyJ-JRFsuByf0v6IeGXz/exec',
   area: 'Ecopark',
+  chatUrl: '/api/chat',          // trợ lý AI (Gemini) chạy trên Vercel, key đặt trong Environment Variables
   ga4: '',                     // mã Google Analytics, ví dụ 'G-XXXXXXX'
   metaPixel: '',               // mã Facebook Pixel, ví dụ '123456789012345'
   // Chữ chạy ở tiêu đề đầu trang
@@ -956,6 +1017,57 @@ var CONFIG = {
     }
   });
   draw(); listDraw();
+
+
+  /* ---------- Trợ lý AI (Gemini qua /api/chat) ---------- */
+  (function () {
+    var fab = $('#cbFab'), box = $('#cb'), body = $('#cbB'), form = $('#cbF'), inp = $('#cbI'), send = $('#cbS'), tip = $('#cbTip');
+    var hist = [], busy = false, count = 0;
+    try { hist = JSON.parse(sessionStorage.getItem('evo_chat') || '[]'); } catch (e) {}
+    var HELLO = 'Chào bố mẹ! Em là trợ lý của EVO. Bố mẹ cho EVO biết **con mấy tuổi** và **con thích gì** (máy tính, robot hay vẽ), EVO gợi ý môn học phù hợp ngay nhé.';
+    function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function md(t) {
+      var h = esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(?!\s)(.+?)\*(?=\s|$)/g, '$1<i>$2</i>')
+        .replace(/(0847[\s.]?432[\s.]?432)/g, '<a href="tel:0847432432">$1</a>');
+      var out = [], list = [];
+      h.split(/\n/).forEach(function (l) {
+        var m = l.match(/^\s*[-•*]\s+(.*)/);
+        if (m) list.push('<li>' + m[1] + '</li>');
+        else { if (list.length) { out.push('<ul>' + list.join('') + '</ul>'); list = []; } if (l.trim()) out.push('<p>' + l + '</p>'); }
+      });
+      if (list.length) out.push('<ul>' + list.join('') + '</ul>');
+      return out.join('');
+    }
+    function add(role, text, cls) {
+      var d = document.createElement('div'); d.className = 'cb-m ' + role + (cls ? ' ' + cls : '');
+      d.innerHTML = role === 'bot' ? md(text) : esc(text).replace(/\n/g, '<br>');
+      body.appendChild(d); body.scrollTop = body.scrollHeight; return d;
+    }
+    function render() { body.innerHTML = ''; add('bot', HELLO); hist.forEach(function (m) { add(m.role, m.text); }); $('#cbQ').style.display = hist.length ? 'none' : ''; }
+    function save() { try { sessionStorage.setItem('evo_chat', JSON.stringify(hist.slice(-20))); } catch (e) {} }
+    function open() { box.hidden = false; fab.style.display = 'none'; tip.hidden = true; fab.setAttribute('aria-expanded', 'true'); render(); setTimeout(function () { inp.focus(); }, 50); track('contact'); }
+    function close() { box.hidden = true; fab.style.display = ''; fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+    fab.addEventListener('click', open); tip.addEventListener('click', open); $('#cbX').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+    $('#cbGo').addEventListener('click', function () { if (innerWidth < 760) close(); });
+    $$('#cbQ button').forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
+    form.addEventListener('submit', function (e) { e.preventDefault(); ask(inp.value); });
+    setTimeout(function () { if (box.hidden && !sessionStorage.getItem('evo_tip')) { tip.hidden = false; try { sessionStorage.setItem('evo_tip', '1'); } catch (e) {} setTimeout(function () { tip.hidden = true; }, 9000); } }, 12000);
+
+    function ask(q) {
+      q = String(q || '').trim(); if (!q || busy) return;
+      if (count >= 30) { add('bot', 'Bố mẹ đã hỏi khá nhiều rồi ạ. Để được tư vấn kỹ hơn, bố mẹ gọi hoặc nhắn Zalo **0847 432 432** giúp EVO nhé.'); return; }
+      count++; busy = true; send.disabled = true; inp.value = ''; $('#cbQ').style.display = 'none';
+      hist.push({ role: 'me', text: q.slice(0, 600) }); add('me', q); save();
+      var t = add('bot', ''); t.innerHTML = '<span class="cb-typing"><i></i><i></i><i></i></span>';
+      fetch(CONFIG.chatUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-12) }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.reply) throw new Error(j.error || 'lỗi'); return j.reply; }); })
+        .then(function (rep) { t.innerHTML = md(rep); hist.push({ role: 'bot', text: rep }); save(); })
+        .catch(function (e) { t.classList.add('err'); t.innerHTML = md((e.message && e.message !== 'lỗi' && e.message !== 'Failed to fetch' ? e.message + ' ' : 'Trợ lý đang bận. ') + 'Bố mẹ gọi hoặc nhắn Zalo **0847 432 432** để lễ tân hỗ trợ ngay nhé.'); hist.pop(); save(); })
+        .then(function () { busy = false; send.disabled = false; body.scrollTop = body.scrollHeight; inp.focus(); });
+    }
+  })();
 
   /* ---------- Năm sinh 4 đến 17 tuổi ---------- */
   var y0 = new Date().getFullYear(), sel = $('#ns');

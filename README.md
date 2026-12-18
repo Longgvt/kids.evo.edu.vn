@@ -22,3 +22,11 @@ Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 - `routes`: lộ trình 6 năm của Coding, Robotics, Art (tên khóa, độ tuổi, thiết bị), đang khớp với web evo.edu.vn
 
 Ảnh lớp học lấy từ bản Nuxt cũ, đã thu nhỏ để trang tải nhanh. Bản Nuxt cũ vẫn còn trong lịch sử Git, ở commit `ffd4e18` ("update ui").
+
+## Trợ lý AI (Gemini)
+
+- Giao diện: nút robot góc phải dưới, code trong `index.html` (mục "Trợ lý AI").
+- Máy chủ: `api/chat.mjs` chạy trên Vercel, chứa kiến thức về EVO và quy tắc trả lời (không bịa học phí, lịch học; mời đăng ký học thử).
+- Cài key: Vercel → dự án → **Settings → Environment Variables** → thêm `GEMINI_API_KEY` (bắt buộc) và `GEMINI_MODEL` (không bắt buộc, mặc định `gemini-3.6-flash`) → **Redeploy**.
+- Sửa nội dung trợ lý biết: sửa phần `KIEN_THUC` và `LUAT` trong `api/chat.mjs`.
+- Chống lạm dụng: chỉ nhận yêu cầu từ kids.evo.edu.vn, tối đa 25 tin mỗi 10 phút mỗi IP, 30 câu mỗi phiên trình duyệt.

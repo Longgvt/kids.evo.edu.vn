@@ -25,8 +25,12 @@ Mở `index.html`, tìm mục `CẤU HÌNH` ở đầu phần `<script>`:
 
 ## Trợ lý AI (Gemini)
 
-- Giao diện: nút robot góc phải dưới, code trong `index.html` (mục "Trợ lý AI").
+- Giao diện: nút robot góc phải dưới (cùng nút Zalo và nút gọi như evo.edu.vn), code trong `index.html` (mục "Trợ lý AI").
 - Máy chủ: `api/chat.mjs` chạy trên Vercel, chứa kiến thức về EVO và quy tắc trả lời (không bịa học phí, lịch học; mời đăng ký học thử).
 - Cài key: Vercel → dự án → **Settings → Environment Variables** → thêm `GEMINI_API_KEY` (bắt buộc) và `GEMINI_MODEL` (không bắt buộc, mặc định `gemini-3.6-flash`) → **Redeploy**.
 - Sửa nội dung trợ lý biết: sửa phần `KIEN_THUC` và `LUAT` trong `api/chat.mjs`.
-- Chống lạm dụng: chỉ nhận yêu cầu từ kids.evo.edu.vn, tối đa 25 tin mỗi 10 phút mỗi IP, 30 câu mỗi phiên trình duyệt.
+- Chống lạm dụng: chỉ nhận yêu cầu từ kids.evo.edu.vn và evo.edu.vn (evo.edu.vn dùng chung trợ lý này), tối đa 25 tin mỗi 10 phút mỗi IP, 30 câu mỗi phiên trình duyệt.
+
+## Popup đăng ký học thử
+
+Giống evo.edu.vn: tự hiện một lần mỗi phiên khi phụ huynh xem khoảng 22 giây, đọc quá nửa trang hoặc định rời trang (máy tính). Không hiện khi đã đăng ký, đang điền form hoặc đang chat. Nút "Học thử miễn phí" trên đầu trang cũng mở popup này.

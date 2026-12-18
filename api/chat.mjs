@@ -4,7 +4,7 @@
 //   GEMINI_MODEL    (không bắt buộc, mặc định gemini-3.6-flash)
 
 const MODEL_DEFAULT = 'gemini-3.6-flash';
-const ALLOWED = [/^https:\/\/kids\.evo\.edu\.vn$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
+const ALLOWED = [/^https:\/\/(kids\.|www\.)?evo\.edu\.vn$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 const MAX_TURNS = 12;        // số lượt hội thoại gần nhất gửi cho AI
 const MAX_CHARS = 600;       // độ dài tối đa mỗi tin phụ huynh gửi
 const RATE = { win: 10 * 60 * 1000, max: 25 }; // tối đa 25 tin / 10 phút / địa chỉ IP (mỗi máy chủ)
@@ -51,7 +51,7 @@ LỘ TRÌNH ART (MỸ THUẬT SỐ)
 6. Thiết kế tương tác (từ 15 tuổi): thiết kế giao diện, trải nghiệm ứng dụng và website.
 `;
 
-const LUAT = `Bạn là "Trợ lý EVO", tư vấn viên online của trung tâm EVO, trò chuyện với phụ huynh trên trang kids.evo.edu.vn.
+const LUAT = `Bạn là "Trợ lý EVO", tư vấn viên online của trung tâm EVO, trò chuyện với phụ huynh trên website của EVO (evo.edu.vn và kids.evo.edu.vn).
 
 CÁCH TRẢ LỜI
 - Luôn trả lời bằng tiếng Việt, xưng "EVO", gọi người hỏi là "bố mẹ" hoặc "anh/chị". Giọng ấm áp, lịch sự, ngắn gọn: tối đa khoảng 120 chữ, chia ý bằng gạch đầu dòng khi liệt kê.

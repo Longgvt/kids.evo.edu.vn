@@ -203,7 +203,7 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .arena{background:var(--ink);color:#fff;border-bottom:var(--line)}
 .arena .sec-head h2{color:#fff}.arena .sec-head p{color:#C9D3EA}
 .arena-top{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,3vw,32px);align-items:stretch}
-.arena-hero{margin:0;position:relative;border:3px solid #fff;border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 var(--sun);background:#22406e;aspect-ratio:5/4}
+.arena-hero{margin:0;position:relative;border:3px solid #fff;border-radius:26px;overflow:hidden;box-shadow:8px 8px 0 var(--sun);background:#22406e;aspect-ratio:3/2;align-self:start}
 .arena-hero img{width:100%;height:100%;object-fit:cover}
 .arena-hero figcaption{position:absolute;left:14px;right:14px;bottom:14px;width:max-content;max-width:calc(100% - 28px);background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:3px 14px;font:700 15px/1.35 var(--f-h)}
 .arena-ev{display:flex;flex-direction:column;gap:16px}
@@ -217,7 +217,7 @@ header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:var(--
 .arena-strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .arena-strip figure:hover img{transform:scale(1.06)}
 .arena-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:700 13.5px/1.3 var(--f-h);color:#fff;background:linear-gradient(transparent,rgba(10,22,44,.85))}
-@media (max-width: 960px){ .arena-top{grid-template-columns:1fr} .arena-hero{aspect-ratio:4/3} .arena-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px} .arena-strip figure{flex:0 0 62%;scroll-snap-align:start} }
+@media (max-width: 960px){ .arena-top{grid-template-columns:1fr} .arena-hero{aspect-ratio:3/2} .arena-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px} .arena-strip figure{flex:0 0 62%;scroll-snap-align:start} }
 @media (max-width: 600px){ .arena-strip figure{flex-basis:78%} .arena-hero figcaption{font-size:13.5px;border-radius:14px;width:auto} }
 
 /* THƯ VIỆN ẢNH */
@@ -676,7 +676,7 @@ body.lock{overflow:hidden}
       <p>Robot do các con tự lắp, tự lập trình, thi cùng các đội từ nhiều trường trên cả nước. Thầy cô đi cùng, còn trên sân là các con tự xử lý.</p>
     </div>
     <div class="arena-top">
-      <figure class="arena-hero rv"><img src="anh/lop/vsar-doi-hinh.jpg" alt="Thầy và các học viên EVO chụp ảnh tại Cuộc thi Vô địch Quốc gia STEM, AI và Robotics năm học 2025 – 2026" loading="lazy"><figcaption>Đội EVO tại VSAR, Khu Công nghệ cao Hòa Lạc, 10/5/2026</figcaption></figure>
+      <figure class="arena-hero rv"><img src="anh/lop/vsar-doi-hinh.jpg" alt="Thầy và các học viên EVO chụp ảnh tại Cuộc thi Vô địch Quốc gia STEM, AI và Robotics năm học 2025 – 2026" loading="lazy"><figcaption>Đội EVO tại VSAR, Hòa Lạc, 10/5/2026</figcaption></figure>
       <div class="arena-ev rv d1">
         <article><span class="when">10/5/2026 · Hòa Lạc</span><h3>Cuộc thi Vô địch Quốc gia STEM, AI &amp; Robotics (VSAR) năm học 2025 – 2026</h3><p>Các con mang robot tự lắp vào sân, phối hợp cùng đồng đội trong từng trận đấu 2 phút.</p></article>
         <article><span class="when">Đội EVO STAR</span><h3>VEX Robotics Vietnam National Championship</h3><p>Đội EVO STAR thi đấu robot VEX IQ và tự trình bày cách robot hoạt động với ban giám khảo.</p></article>
@@ -817,7 +817,7 @@ body.lock{overflow:hidden}
       <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-robot-dau-tien.jpg" aria-label="Phóng to ảnh: Robot đầu tiên, nụ cười đầu tiên"><img src="anh/lop/robo-robot-dau-tien-s.jpg" alt="Bé cười tươi bên robot LEGO vừa lắp xong" loading="lazy" width="560" height="459"></button><figcaption>Robot đầu tiên, nụ cười đầu tiên</figcaption></figure>
       <figure data-nhom="code"><button type="button" data-full="anh/lop/coding-game-phi-thuyen.jpg" aria-label="Phóng to ảnh: Tự làm game bắn phi thuyền"><img src="anh/lop/coding-game-phi-thuyen-s.jpg" alt="Học viên chạy thử trò chơi bắn phi thuyền tự làm bằng GameMaker" loading="lazy" width="560" height="523"></button><figcaption>Tự làm game bắn phi thuyền</figcaption></figure>
       <figure data-nhom="art"><button type="button" data-full="anh/lop/art-chibi.jpg" aria-label="Phóng to ảnh: Bức chibi khoe cả lớp"><img src="anh/lop/art-chibi-s.jpg" alt="Bé gái khoe bức tranh chibi tự vẽ" loading="lazy" width="560" height="431"></button><figcaption>Bức chibi khoe cả lớp</figcaption></figure>
-      <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-doi-hinh.jpg" aria-label="Phóng to ảnh: Đội EVO tại VSAR 2025 – 2026"><img src="anh/lop/vsar-doi-hinh-s.jpg" alt="Thầy và các học viên EVO chụp ảnh tại Cuộc thi Vô địch Quốc gia STEM, AI và Robotics năm học 2025 – 2026" loading="lazy" width="640" height="510"></button><figcaption>Đội EVO tại VSAR 2025 – 2026</figcaption></figure>
+      <figure data-nhom="thi"><button type="button" data-full="anh/lop/vsar-doi-hinh.jpg" aria-label="Phóng to ảnh: Đội EVO tại VSAR 2025 – 2026"><img src="anh/lop/vsar-doi-hinh-s.jpg" alt="Thầy và các học viên EVO chụp ảnh tại Cuộc thi Vô địch Quốc gia STEM, AI và Robotics năm học 2025 – 2026" loading="lazy" width="640" height="420"></button><figcaption>Đội EVO tại VSAR 2025 – 2026</figcaption></figure>
       <figure data-nhom="thi"><button type="button" data-full="anh/lop/thi-san-tap.jpg" aria-label="Phóng to ảnh: Cả lớp hò reo khi robot ghi điểm"><img src="anh/lop/thi-san-tap-s.jpg" alt="Các bạn hò reo khi robot VEX IQ ghi điểm trên sân tập" loading="lazy" width="560" height="507"></button><figcaption>Cả lớp hò reo khi robot ghi điểm</figcaption></figure>
       <figure data-nhom="robo"><button type="button" data-full="anh/lop/robo-canh-tay.jpg" aria-label="Phóng to ảnh: Thử cánh tay robot tự lắp"><img src="anh/lop/robo-canh-tay-s.jpg" alt="Hai bạn nhỏ cười thích thú khi thử cánh tay robot tự lắp" loading="lazy" width="560" height="431"></button><figcaption>Thử cánh tay robot tự lắp</figcaption></figure>
       <figure data-nhom="art"><button type="button" data-full="anh/lop/art-nhan-vat.jpg" aria-label="Phóng to ảnh: Nhân vật đầu tiên con tự vẽ"><img src="anh/lop/art-nhan-vat-s.jpg" alt="Bé gái khoe nhân vật tự vẽ trên iPad" loading="lazy" width="560" height="431"></button><figcaption>Nhân vật đầu tiên con tự vẽ</figcaption></figure>
